@@ -17,41 +17,45 @@ struct {
 	Texture hit;
 }texture_elements;
 
-//CHUNLI INPUT STATES
+enum {
 
-constexpr auto ANYKEY = 1 << 0;
-constexpr auto SPACE_0 = 1 << 1;
-constexpr auto LEFT = 1 << 2;
-constexpr auto RIGHT = 1 << 3;
-constexpr auto DOWN = 1 << 4;
-constexpr auto UP = 1 << 5;
-constexpr auto SPACE_L = 1 << 6;
-constexpr auto SPACE_R = 1 << 7;
-constexpr auto ANIMATION_ON = 1 << 8;
-constexpr auto chunli_light_hit = 1 << 9;
-constexpr auto chunli_heavy_hit = 1 << 10;
-constexpr auto PUNCH_C_LIGHT = 1 << 11;				//Light punch chunli
-constexpr auto KICK_C_LIGHT = 1 << 12;				//light kick chunli
-constexpr auto PUNCH_C_HEAVY = 1 << 13;				//heavy punch chunli
-constexpr auto KICK_C_HEAVY = 1 << 14;				//heavy kick chunli
-constexpr auto HURT_C = 1 << 15;
+	//CHUNLI STATES
 
-//RYU INPUT STATES
+	ANYKEY = 1 << 0,
+	SPACE_0 = 1 << 1,
+	LEFT = 1 << 2,
+	RIGHT = 1 << 3,
+	DOWN = 1 << 4,
+	UP = 1 << 5,
+	SPACE_L = 1 << 6,
+	SPACE_R = 1 << 7,
+	ANIMATION_ON = 1 << 8,
+	chunli_light_hit = 1 << 9,
+	chunli_heavy_hit = 1 << 10,
+	PUNCH_C_LIGHT = 1 << 11,
+	KICK_C_LIGHT = 1 << 12,
+	PUNCH_C_HEAVY = 1 << 13,
+	KICK_C_HEAVY = 1 << 14,
+	HURT_C = 1 << 15,
 
-constexpr auto _W_ = 1 << 1;
-constexpr auto _D_ = 1 << 2;
-constexpr auto _A_ = 1 << 3;
-constexpr auto _S_ = 1 << 4;
-constexpr auto _Q_ = 1 << 5;
-constexpr auto _W_L = 1 << 6;
-constexpr auto _W_R = 1 << 7;
-constexpr auto ryu_light_hit = 1 << 9;
-constexpr auto ryu_heavy_hit = 1 << 10;
-constexpr auto PUNCH_R_LIGHT = 1 << 11;			//Light Punch ryu
-constexpr auto KICK_R_LIGHT = 1 << 12;			//Light kick ryu
-constexpr auto PUNCH_R_HEAVY = 1 << 13;			//heavy punch ryu
-constexpr auto KICK_R_HEAVY = 1 << 14;			//Heavy kick ryu
-constexpr auto HURT_R = 1 << 15;
+	//RYU STATES
+
+	_W_ = 1 << 1,
+	_D_ = 1 << 2,
+	_A_ = 1 << 3,
+	_S_ = 1 << 4,
+	_Q_ = 1 << 5,
+	_W_L = 1 << 6,
+	_W_R = 1 << 7,
+	ryu_light_hit = 1 << 9,
+	ryu_heavy_hit = 1 << 10,
+	PUNCH_R_LIGHT = 1 << 11,
+	KICK_R_LIGHT = 1 << 12,
+	PUNCH_R_HEAVY = 1 << 13,
+	KICK_R_HEAVY = 1 << 14,
+	HURT_R = 1 << 15
+
+};
 
 void bg_animation(float& time_accum, Sprite& chunli_bg_fishermen, Sprite& chunli_bg_mom, Sprite& chunli_bg_hen, Sprite& chunli_bg_laundry) {
 
@@ -1999,6 +2003,9 @@ int main() {
 	int key_press_state_last = 0;
 	int key_press_state_last_r = 0;
 
+	float health_c = 116;
+	float health_r = 116;
+
 	float pos_x_c;
 	float pos_y_c;
 	float pos_x_r;
@@ -2046,8 +2053,6 @@ int main() {
 	hit.setScale(3, 3);
 	blocked_hit.setScale(3, 3);
 
-	bg_stage.setSmooth(false);
-
 	chunli_bg_display.setTexture(bg_stage.getTexture());
 	chunli_bg_display.setTextureRect(IntRect(0, 44, 400, 225));
 
@@ -2057,18 +2062,30 @@ int main() {
 
 	Sprite chunli_char;
 	Sprite chunli_shadow;
+	Sprite chunli_health_outline;
 
+	RectangleShape health_bar_c;
+	RectangleShape health_bar_c_d;
 	FloatRect chunli_damage_box;
 	FloatRect chunli_hitbox;
 
 	chunli_char.setTexture(texture_elements.chunli_char_t);
 	chunli_shadow.setTexture(texture_elements.chunli_char_t);
+	chunli_health_outline.setTexture(texture_elements.hit);
 	chunli_shadow.setTextureRect(IntRect(14, 135, 74, 12));
+	chunli_health_outline.setTextureRect(IntRect(20, 157, 120, 16));
 
 	chunli_shadow.setOrigin(74.0 / 2, 12.0 / 2);
 
 	chunli_shadow.setPosition(94, 247);
 	chunli_char.setPosition(99, 247);
+	chunli_health_outline.setPosition(27, 73);
+	health_bar_c.setSize(Vector2f(health_c, 12));
+	health_bar_c.setFillColor(Color::Yellow);
+	health_bar_c.setPosition(29, 75);
+	health_bar_c_d.setSize(Vector2f(116, 12));
+	health_bar_c_d.setFillColor(Color::Red);
+	health_bar_c_d.setPosition(29, 75);
 
 	key_press_state = key_press_state & (~ANYKEY);
 	random_bool_store = random_bool_store | (1 << 4);	//for light punch chunli
@@ -2081,13 +2098,18 @@ int main() {
 
 	Sprite ryu_char;
 	Sprite ryu_shadow;
+	Sprite ryu_health_outline;
 
+	RectangleShape health_bar_r;
 	FloatRect ryu_damage_box;
 	FloatRect ryu_hitbox;
 
 	ryu_shadow.setTexture(texture_elements.chunli_char_t);
 	ryu_char.setTexture(texture_elements.ryu_char_t);
+	ryu_health_outline.setTexture(texture_elements.hit);
 	ryu_shadow.setTextureRect(IntRect(14, 135, 74, 12));
+	ryu_health_outline.setTextureRect(IntRect(20, 157, 120, 16));
+
 
 	ryu_shadow.setOrigin(74.0 / 2, 12.0 / 2);
 	ryu_char.setScale(-1.0f, 1.0f);
@@ -2095,7 +2117,10 @@ int main() {
 
 	ryu_char.setPosition(300, 247);
 	ryu_shadow.setPosition(300, 247);
-
+	ryu_health_outline.setPosition(252, 73);
+	health_bar_r.setSize(Vector2f(health_r, 12));
+	health_bar_r.setFillColor(Color::Yellow);
+	health_bar_r.setPosition(254, 75);
 	key_press_state_r = key_press_state_r & (~ANYKEY);
 	random_bool_store = random_bool_store | (1 << 5);	//for light punch ryu
 
@@ -2768,6 +2793,11 @@ int main() {
 		bg_stage.draw(chunli_char);
 		bg_stage.draw(ryu_char);
 		bg_stage.draw(hit);
+		bg_stage.draw(health_bar_c_d);
+		bg_stage.draw(health_bar_r);
+		bg_stage.draw(health_bar_c);
+		bg_stage.draw(chunli_health_outline);
+		bg_stage.draw(ryu_health_outline);
 		bg_stage.display();
 
 		bg_stage.setSmooth(false);
