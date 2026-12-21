@@ -2280,7 +2280,7 @@ int main() {
 	int att_type_r = 0;
 
 	float health_c = -116;
-	float health_r = 10;
+	float health_r = 116;
 
 	float pos_x_c;
 	float pos_y_c;
