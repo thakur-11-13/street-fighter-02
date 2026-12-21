@@ -47,6 +47,8 @@ enum {
 	hk = 1 << 22,
 	sk = 1 << 23,
 
+	GAMEOVER = 1 << 24,
+
 	//RYU STATES
 
 	_W_ = 1 << 1,
@@ -548,7 +550,7 @@ void chunli_block(Sprite& chunli_char, int& key_press_state, int& frame_counter_
 
 }
 
-void chunli_light_punch(Sprite& chunli_char, float& time_frame_accum_c, int& frame_counter_c, int& key_press_state, int& random_bool_store, float& pos_x_c, float& pos_y_c, Sprite& chunli_shadow, FloatRect& chunli_damage_box) {
+void chunli_light_punch(Sprite& chunli_char, float& time_frame_accum_c, int& frame_counter_c, int& key_press_state, int& random_bool_store, float& pos_x_c, float& pos_y_c, Sprite& chunli_shadow, FloatRect& chunli_damage_box, int& att_type_c) {
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -572,6 +574,7 @@ void chunli_light_punch(Sprite& chunli_char, float& time_frame_accum_c, int& fra
 			chunli_damage_box.height = 18;
 			chunli_damage_box.left = chunli_char.getGlobalBounds().left + chunli_char.getGlobalBounds().width;
 			chunli_damage_box.top = chunli_char.getGlobalBounds().top + 15;
+			att_type_c = lp;
 			break;
 		case 45:
 			chunli_char.setTextureRect(IntRect(102, 426, 101, 89));
@@ -591,6 +594,7 @@ void chunli_light_punch(Sprite& chunli_char, float& time_frame_accum_c, int& fra
 			key_press_state = key_press_state & (~PUNCH_C_LIGHT);
 			key_press_state = key_press_state & (~ANYKEY);
 			chunli_char.setPosition(pos_x_c, pos_y_c);
+			att_type_c = 0;
 			break;
 		};
 	}
@@ -623,6 +627,7 @@ void chunli_light_punch(Sprite& chunli_char, float& time_frame_accum_c, int& fra
 			chunli_damage_box.top = chunli_char.getGlobalBounds().top;
 			chunli_damage_box.width = 18;
 			chunli_damage_box.height = 18;
+			att_type_c = mp;
 			break;
 		case 44:
 			chunli_char.setTextureRect(IntRect(650, 434, 119, 81));
@@ -651,12 +656,13 @@ void chunli_light_punch(Sprite& chunli_char, float& time_frame_accum_c, int& fra
 			chunli_shadow.setPosition(pos_x_c, pos_y_c);
 			chunli_shadow.setTextureRect(IntRect(14, 135, 74, 12));
 			chunli_shadow.setOrigin(74.0 / 2, 12.0 / 2);
+			att_type_c = 0;
 			break;
 		}
 	}
 }
 
-void chunli_light_kick(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, int& random_bool_store, FloatRect& chunli_damage_box) {
+void chunli_light_kick(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, int& random_bool_store, FloatRect& chunli_damage_box, int& att_type_c) {
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -678,6 +684,7 @@ void chunli_light_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fr
 			chunli_damage_box.top = chunli_char.getGlobalBounds().top + 5;
 			chunli_damage_box.width = 18;
 			chunli_damage_box.height = 18;
+			att_type_c = lk;
 			break;
 		case 63:
 			chunli_char.setTextureRect(IntRect(746, 958, 71, 93));
@@ -696,6 +703,7 @@ void chunli_light_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fr
 			time_frame_accum_c = 5;
 			frame_counter_c = 0;
 			chunli_damage_box.left = -100;
+			att_type_c = 0;
 			break;
 		};
 	}
@@ -721,6 +729,7 @@ void chunli_light_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fr
 			chunli_damage_box.top = chunli_char.getGlobalBounds().top + 16;
 			chunli_damage_box.width = 18;
 			chunli_damage_box.height = 18;
+			att_type_c = mk;
 			break;
 		case 72:
 			chunli_char.setTextureRect(IntRect(720, 1097, 87, 97));
@@ -743,12 +752,13 @@ void chunli_light_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fr
 			time_frame_accum_c = 5;
 			frame_counter_c = 0;
 			chunli_damage_box.left = -100;
+			att_type_c = 0;
 			break;
 		};
 	}
 }
 
-void chunli_heavy_punch(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, Sprite& chunli_shadow, FloatRect& chunli_damage_box) {
+void chunli_heavy_punch(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, Sprite& chunli_shadow, FloatRect& chunli_damage_box, int& att_type_c) {
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -778,6 +788,7 @@ void chunli_heavy_punch(Sprite& chunli_char, int& frame_counter_c, float& time_f
 		chunli_damage_box.top = chunli_char.getGlobalBounds().top - 5;
 		chunli_damage_box.width = 18;
 		chunli_damage_box.height = 18;
+		att_type_c = hp;
 		break;
 	case 54:
 		chunli_char.setTextureRect(IntRect(390, 566, 119, 79));
@@ -804,11 +815,12 @@ void chunli_heavy_punch(Sprite& chunli_char, int& frame_counter_c, float& time_f
 		chunli_shadow.setPosition(pos_x_c, pos_y_c);
 		chunli_shadow.setTextureRect(IntRect(14, 135, 74, 12));
 		chunli_shadow.setOrigin(74.0 / 2, 12.0 / 2);
+		att_type_c = 0;
 		break;
 	};
 }
 
-void chunli_heavy_kick(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, FloatRect& chunli_damage_box) {
+void chunli_heavy_kick(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, FloatRect& chunli_damage_box, int& att_type_c) {
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -833,6 +845,7 @@ void chunli_heavy_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fr
 		chunli_damage_box.top = chunli_char.getGlobalBounds().top - 6;
 		chunli_damage_box.width = 18;
 		chunli_damage_box.height = 18;
+		att_type_c = hk;
 		break;
 	case 64:
 		chunli_char.setTextureRect(IntRect(1310, 968, 102, 83));
@@ -850,11 +863,12 @@ void chunli_heavy_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fr
 		chunli_char.setPosition(pos_x_c, 247);
 		time_frame_accum_c = 5;
 		frame_counter_c = 0;
+		att_type_c = 0;
 		break;
 	};
 }
 
-void chunli_sit_punch(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, FloatRect& chunli_damage_box) {
+void chunli_sit_punch(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, FloatRect& chunli_damage_box, int& att_type_c) {
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -875,6 +889,7 @@ void chunli_sit_punch(Sprite& chunli_char, int& frame_counter_c, float& time_fra
 		chunli_damage_box.top = chunli_char.getGlobalBounds().top + 16;
 		chunli_damage_box.width = 18;
 		chunli_damage_box.height = 18;
+		att_type_c = sp;
 		break;
 	case 48:
 		chunli_char.setTextureRect(IntRect(95, 2120, 77, 66));
@@ -893,11 +908,12 @@ void chunli_sit_punch(Sprite& chunli_char, int& frame_counter_c, float& time_fra
 		chunli_char.setTextureRect(IntRect(147, 2013, 72, 66));
 		chunli_char.setOrigin(72.0 / 2, 66);
 		chunli_char.setPosition(pos_x_c, 247);
+		att_type_c = 0;
 		break;
 	};
 }
 
-void chunli_sit_kick(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, FloatRect& chunli_damage_box) {
+void chunli_sit_kick(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, int& key_press_state, float& pos_x_c, float& pos_y_c, FloatRect& chunli_damage_box, int& att_type_c) {
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -918,6 +934,7 @@ void chunli_sit_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fram
 		chunli_damage_box.top = chunli_char.getGlobalBounds().top + 32;
 		chunli_damage_box.width = 18;
 		chunli_damage_box.height = 18;
+		att_type_c = sk;
 		break;
 	case 63:
 		chunli_char.setTextureRect(IntRect(87, 2241, 61, 58));
@@ -937,11 +954,14 @@ void chunli_sit_kick(Sprite& chunli_char, int& frame_counter_c, float& time_fram
 		chunli_char.setTextureRect(IntRect(147, 2013, 72, 66));
 		chunli_char.setOrigin(72.0 / 2, 66);
 		chunli_char.setPosition(pos_x_c, 247);
+		att_type_c = 0;
 		break;
 	};
 }
 
-void chunli_hurt(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, Sprite& chunli_shadow, float& pos_x_c, float& pos_y_c, int& key_press_state, Sprite& hit, FloatRect& ryu_damage_box, Sprite& ryu_shadow) {
+void chunli_hurt(Sprite& chunli_char, int& frame_counter_c, float& time_frame_accum_c, Sprite& chunli_shadow, float& pos_x_c, float& pos_y_c, int& key_press_state, Sprite& hit, FloatRect& ryu_damage_box, Sprite& ryu_shadow, int& att_type_c) {
+
+	att_type_c = 0;
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -1091,6 +1111,63 @@ void chunli_hurt(Sprite& chunli_char, int& frame_counter_c, float& time_frame_ac
 	}
 
 	chunli_char.setPosition(pos_x_c, chunli_char.getPosition().y);
+
+}
+
+void chunli_die(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, float& pos_y_c, Sprite& hit, FloatRect& ryu_damage_box, Sprite& ryu_char) {
+
+	frame_counter_c = frame_counter_c + 1;
+
+	switch (frame_counter_c) {
+	case 1:
+		chunli_char.setTextureRect(IntRect(16, 4288, 73, 92));
+		chunli_char.setOrigin(38, 92);
+		hit.setPosition(ryu_damage_box.left - 30, ryu_damage_box.top);
+		hit.setTextureRect(IntRect(160, 16, 9, 10));
+		break;
+	case 23:
+		chunli_char.setTextureRect(IntRect(97, 4288, 76, 92));
+		chunli_char.setOrigin(83.0 / 2, 92);
+		hit.setPosition(hit.getPosition().x - 20, hit.getPosition().y);
+		hit.setTextureRect(IntRect(178, 15, 13, 11));
+		break;
+	case 45:
+		chunli_char.setTextureRect(IntRect(181, 4290, 87, 90));
+		chunli_char.setOrigin(104.0 / 2, 90);
+		hit.setPosition(hit.getPosition().x - 10, hit.getPosition().y);
+		hit.setTextureRect(IntRect(199, 15, 13, 11));
+		break;
+	case 67:
+		chunli_char.setTextureRect(IntRect(16, 4808, 124, 72));
+		chunli_char.setOrigin(108, 72);
+		chunli_char.setPosition(pos_x_c + 1, pos_y_c - 12);
+		hit.setPosition(-300, 0);
+		break;
+	case 89:
+		chunli_char.setTextureRect(IntRect(148, 4841, 127, 39));
+		chunli_char.setOrigin(116, 40);
+		chunli_char.setPosition(pos_x_c - 10, pos_y_c - 16);
+		break;
+	case 111:
+		chunli_char.setTextureRect(IntRect(283, 4812, 92, 68));
+		chunli_char.setOrigin(118, 68);
+		chunli_char.setPosition(pos_x_c - 14, pos_y_c);
+		break;
+	case 133:
+		chunli_char.setTextureRect(IntRect(518, 4819, 121, 61));
+		chunli_char.setOrigin(124, 43);
+		chunli_char.setPosition(pos_x_c - 10, pos_y_c);
+		break;
+	case 150:
+		chunli_char.setTextureRect(IntRect(647, 4842, 139, 38));
+		chunli_char.setOrigin(111, 25);
+		chunli_char.setPosition(pos_x_c - 27, pos_y_c);
+		break;
+	}
+
+	if ((frame_counter_c < 133) && (frame_counter_c > 111)) {
+		pos_x_c = pos_x_c - 1;
+	}
 
 }
 
@@ -1497,7 +1574,7 @@ void ryu_block(Sprite& ryu_char, int& key_press_state_r, float& time_frame_accum
 
 };
 
-void ryu_light_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, int& random_bool_store, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box) {
+void ryu_light_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, int& random_bool_store, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box, int& att_type_r) {
 
 	frame_counter_r = frame_counter_r + 1;
 
@@ -1518,6 +1595,7 @@ void ryu_light_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_stat
 			ryu_damage_box.height = 18;
 			ryu_damage_box.left = ryu_char.getGlobalBounds().left + 14;
 			ryu_damage_box.top = ryu_char.getGlobalBounds().top;
+			att_type_r = lp;
 			break;
 		case 32:
 			ryu_char.setTextureRect(IntRect(253, 269, 60, 94));
@@ -1534,6 +1612,7 @@ void ryu_light_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_stat
 			key_press_state_r = key_press_state_r & (~ANYKEY);
 			ryu_char.setPosition(pos_x_r, pos_y_r);
 			ryu_shadow.setPosition(pos_x_r, ryu_shadow.getPosition().y);
+			att_type_r = 0;
 		}
 	}
 	else {
@@ -1559,6 +1638,7 @@ void ryu_light_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_stat
 			ryu_damage_box.height = 18;
 			ryu_damage_box.left = ryu_char.getGlobalBounds().left + 22;
 			ryu_damage_box.top = ryu_char.getGlobalBounds().top;
+			att_type_r = mp;
 			break;
 		case 36:
 			ryu_char.setTextureRect(IntRect(333, 268, 74, 95));
@@ -1582,11 +1662,12 @@ void ryu_light_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_stat
 			key_press_state_r = key_press_state_r & (~ANYKEY);
 			ryu_char.setPosition(pos_x_r, pos_y_r);
 			ryu_shadow.setPosition(300, 247);
+			att_type_r = 0;
 		}
 	}
 };
 
-void ryu_light_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, int& random_bool_store, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box) {
+void ryu_light_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, int& random_bool_store, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box, int& att_type_r) {
 
 	frame_counter_r = frame_counter_r + 1;
 
@@ -1608,6 +1689,7 @@ void ryu_light_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state
 			ryu_damage_box.height = 18;
 			ryu_damage_box.left = ryu_char.getGlobalBounds().left - 9;
 			ryu_damage_box.top = ryu_char.getGlobalBounds().top - 5;
+			att_type_r = lk;
 			break;
 		case 48:
 			ryu_char.setTextureRect(IntRect(689, 267, 66, 92));
@@ -1625,6 +1707,7 @@ void ryu_light_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state
 			ryu_char.setPosition(pos_x_r, ryu_char.getPosition().y);
 			time_frame_accum_r = 7.5;
 			frame_counter_r = 0;
+			att_type_r = 0;
 			break;
 		}
 	}
@@ -1650,6 +1733,7 @@ void ryu_light_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state
 			ryu_damage_box.height = 18;
 			ryu_damage_box.left = ryu_char.getGlobalBounds().left + 5;
 			ryu_damage_box.top = ryu_char.getGlobalBounds().top + 17;
+			att_type_r = mk;
 			break;
 		case 72:
 			ryu_char.setTextureRect(IntRect(989, 657, 48, 94));
@@ -1663,12 +1747,13 @@ void ryu_light_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state
 			ryu_char.setPosition(pos_x_r, ryu_char.getPosition().y);
 			time_frame_accum_r = 7.5;
 			frame_counter_r = 0;
+			att_type_r = 0;
 			break;
 		}
 	}
 };
 
-void ryu_heavy_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box) {
+void ryu_heavy_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box, int& att_type_r) {
 
 	frame_counter_r = frame_counter_r + 1;
 
@@ -1691,6 +1776,7 @@ void ryu_heavy_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_stat
 		ryu_damage_box.height = 18;
 		ryu_damage_box.left = ryu_char.getGlobalBounds().left;
 		ryu_damage_box.top = ryu_char.getGlobalBounds().top + 13;
+		att_type_r = hp;
 		break;
 	case 48:
 		ryu_char.setTextureRect(IntRect(18, 519, 60, 94));
@@ -1705,12 +1791,13 @@ void ryu_heavy_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_stat
 		ryu_char.setPosition(pos_x_r, ryu_char.getPosition().y);
 		time_frame_accum_r = 7.5;
 		frame_counter_r = 0;
+		att_type_r = 0;
 		break;
 	}
 	ryu_shadow.setPosition(ryu_char.getPosition().x - 14, ryu_shadow.getPosition().y);
 };
 
-void ryu_heavy_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box) {
+void ryu_heavy_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, Sprite& ryu_shadow, FloatRect& ryu_damage_box, int& att_type_r) {
 
 	frame_counter_r = frame_counter_r + 1;
 
@@ -1731,6 +1818,7 @@ void ryu_heavy_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state
 		ryu_damage_box.height = 18;
 		ryu_damage_box.left = ryu_char.getGlobalBounds().left + 11;
 		ryu_damage_box.top = ryu_char.getGlobalBounds().top;
+		att_type_r = hk;
 		break;
 	case 36:
 		ryu_char.setTextureRect(IntRect(351, 411, 101, 76));
@@ -1748,11 +1836,12 @@ void ryu_heavy_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state
 		ryu_char.setPosition(pos_x_r, ryu_char.getPosition().y);
 		time_frame_accum_r = 7.5;
 		frame_counter_r = 0;
+		att_type_r = 0;
 		break;
 	}
 };
 
-void ryu_sit_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, int& x, FloatRect& ryu_damage_box) {
+void ryu_sit_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, int& x, FloatRect& ryu_damage_box, int& att_type_r) {
 
 	frame_counter_r = frame_counter_r + 1;
 
@@ -1773,6 +1862,7 @@ void ryu_sit_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_
 		ryu_damage_box.height = 18;
 		ryu_damage_box.left = ryu_char.getGlobalBounds().left + 14;
 		ryu_damage_box.top = ryu_char.getGlobalBounds().top + 11;
+		att_type_r = sp;
 		break;
 	case 45:
 		ryu_char.setTextureRect(IntRect(359, 1344, 66, 61));
@@ -1791,11 +1881,12 @@ void ryu_sit_punch(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_
 		ryu_char.setTextureRect(IntRect(197, 1235, 61, 61));
 		ryu_char.setOrigin(33, 10);
 		ryu_char.setPosition(pos_x_r, 196);
+		att_type_r = 0;
 		break;
 	}
 }
 
-void ryu_sit_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, FloatRect& ryu_damage_box) {
+void ryu_sit_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r, float& time_frame_accum_r, float& pos_x_r, float& pos_y_r, FloatRect& ryu_damage_box, int& att_type_r) {
 
 	frame_counter_r = frame_counter_r + 1;
 
@@ -1818,6 +1909,7 @@ void ryu_sit_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r
 		ryu_damage_box.height = 18;
 		ryu_damage_box.left = ryu_char.getGlobalBounds().left + 8;
 		ryu_damage_box.top = ryu_char.getGlobalBounds().top + 38;
+		att_type_r = sk;
 		break;
 	case 42:
 		ryu_char.setTextureRect(IntRect(125, 1449, 97, 60));
@@ -1838,11 +1930,14 @@ void ryu_sit_kick(Sprite& ryu_char, int& frame_counter_r, int& key_press_state_r
 		ryu_char.setTextureRect(IntRect(197, 1235, 61, 61));
 		ryu_char.setOrigin(33, 10);
 		ryu_char.setPosition(pos_x_r, 196);
+		att_type_r = 0;
 		break;
 	}
 }
 
-void ryu_hurt(Sprite& ryu_char, Sprite& chunli_char, float& time_frame_accum_r, int& frame_counter_r, Sprite& ryu_shadow, int& key_press_state_r, float& pos_x_r, float& pos_y_r, int& x, Sprite& hit, FloatRect& chunli_damage_box) {
+void ryu_hurt(Sprite& ryu_char, Sprite& chunli_char, float& time_frame_accum_r, int& frame_counter_r, Sprite& ryu_shadow, int& key_press_state_r, float& pos_x_r, float& pos_y_r, int& x, Sprite& hit, FloatRect& chunli_damage_box, int& att_type_r) {
+
+	att_type_r = 0;
 
 	frame_counter_r = frame_counter_r + 1;
 
@@ -1911,6 +2006,8 @@ void ryu_hurt(Sprite& ryu_char, Sprite& chunli_char, float& time_frame_accum_r, 
 				ryu_char.setPosition(pos_x_r, pos_y_r);
 				key_press_state_r = key_press_state_r & (~ANIMATION_ON);
 				key_press_state_r = key_press_state_r & (~HURT_R);
+				key_press_state_r = key_press_state_r & (~ANYKEY);
+				key_press_state_r = key_press_state_r & (~_Q_);
 				break;
 			}
 		}
@@ -1992,6 +2089,48 @@ void ryu_hurt(Sprite& ryu_char, Sprite& chunli_char, float& time_frame_accum_r, 
 
 }
 
+void ryu_celeb(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_y_r, int& x) {
+
+	frame_counter_r = frame_counter_r + 1;
+
+	switch (frame_counter_r) {
+	case 1:
+		ryu_char.setTextureRect(IntRect(495, 2479, 53, 83));
+		ryu_char.setPosition(pos_x_r, 247);
+		ryu_char.setOrigin(53.0 / 2, 83);
+		break;
+	case 25:
+		ryu_char.setTextureRect(IntRect(573, 2474, 60, 88));
+		ryu_char.setOrigin(26, 88);
+		break;
+	case 49:
+		ryu_char.setTextureRect(IntRect(660, 2465, 60, 97));
+		ryu_char.setOrigin(51.0 / 2, 97);
+		break;
+	case 73:
+		ryu_char.setTextureRect(IntRect(745, 2440, 55, 122));
+		ryu_char.setOrigin(26, 122);
+		break;
+	case 110:
+		ryu_char.setTextureRect(IntRect(660, 2465, 60, 97));
+		ryu_char.setOrigin(51.0 / 2, 97);
+		break;
+	case 140:
+		ryu_char.setTextureRect(IntRect(745, 2440, 55, 122));
+		ryu_char.setOrigin(26, 122);
+		break;
+	case 170:
+		ryu_char.setTextureRect(IntRect(660, 2465, 60, 97));
+		ryu_char.setOrigin(51.0 / 2, 97);
+		break;
+	case 210:
+		ryu_char.setTextureRect(IntRect(745, 2440, 55, 122));
+		ryu_char.setOrigin(26, 122);
+		break;
+	}
+
+}
+
 
 
 int main() {
@@ -2014,7 +2153,7 @@ int main() {
 	int att_type_c = 0;
 	int att_type_r = 0;
 
-	float health_c = -116;
+	float health_c = -10;
 	float health_r = 116;
 
 	float pos_x_c;
@@ -2074,6 +2213,7 @@ int main() {
 	Sprite chunli_char;
 	Sprite chunli_shadow;
 	Sprite chunli_health_outline;
+	Sprite name_c;
 
 	RectangleShape health_bar_c;
 	RectangleShape health_bar_c_d;
@@ -2083,8 +2223,12 @@ int main() {
 	chunli_char.setTexture(texture_elements.chunli_char_t);
 	chunli_shadow.setTexture(texture_elements.chunli_char_t);
 	chunli_health_outline.setTexture(texture_elements.hit);
+	name_c.setTexture(texture_elements.hit);
 	chunli_shadow.setTextureRect(IntRect(14, 135, 74, 12));
 	chunli_health_outline.setTextureRect(IntRect(20, 157, 120, 16));
+	name_c.setTextureRect(IntRect(159, 182, 95, 15));
+	name_c.setScale(0.7f, 0.7f);
+	name_c.setPosition(40, 60);
 
 	chunli_shadow.setOrigin(74.0 / 2, 12.0 / 2);
 
@@ -2110,6 +2254,7 @@ int main() {
 	Sprite ryu_char;
 	Sprite ryu_shadow;
 	Sprite ryu_health_outline;
+	Sprite name_r;
 
 	RectangleShape health_bar_r;
 	RectangleShape health_bar_r_d;
@@ -2119,8 +2264,12 @@ int main() {
 	ryu_shadow.setTexture(texture_elements.chunli_char_t);
 	ryu_char.setTexture(texture_elements.ryu_char_t);
 	ryu_health_outline.setTexture(texture_elements.hit);
+	name_r.setTexture(texture_elements.hit);
 	ryu_shadow.setTextureRect(IntRect(14, 135, 74, 12));
 	ryu_health_outline.setTextureRect(IntRect(20, 157, 120, 16));
+	name_r.setTextureRect(IntRect(162, 154, 43, 16));
+	name_r.setScale(0.7f, 0.7f);
+	name_r.setPosition(327, 60);
 
 
 	ryu_shadow.setOrigin(74.0 / 2, 12.0 / 2);
@@ -2153,554 +2302,547 @@ int main() {
 			window1.close();
 		};
 
+		if ((key_press_state != GAMEOVER) && (key_press_state_r != GAMEOVER)) {
 
-		//____________________________________________________CHUNLI INPUT_________________________________________________________________
+
+			//____________________________________________________CHUNLI INPUT_________________________________________________________________
 
 
-		if (Keyboard::isKeyPressed(Keyboard::Space) && (key_press_state_last & SPACE_0) != SPACE_0 && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state = 0;
-			key_press_state = key_press_state | ANIMATION_ON;
-			key_press_state = key_press_state | ANYKEY;
-			key_press_state_last = key_press_state_last | SPACE_0;
-			chunli_char.setPosition(chunli_char.getPosition().x, 247);
-			random_bool_store = random_bool_store | (1 << 0);
-			random_bool_store = random_bool_store & (~(1 << 1));
-			frame_counter_c = 0;
-			time_frame_accum_c = 5;
-			if (Keyboard::isKeyPressed(Keyboard::Left)) {
-				key_press_state = key_press_state | SPACE_L;
-				chunli_char.setPosition(chunli_char.getPosition().x, chunli_char.getPosition().y - 45);
-			}
-			else if (Keyboard::isKeyPressed(Keyboard::Right)) {
-				key_press_state = key_press_state | SPACE_R;
-				chunli_char.setPosition(chunli_char.getPosition().x, chunli_char.getPosition().y - 45);
-			}
-			else {
-				key_press_state = key_press_state | SPACE_0;
-				chunli_char.setTextureRect(IntRect(0, 2368, 74, 81));
-				chunli_char.setOrigin(74.0 / 2, 12.0);
-				chunli_char.setPosition(chunli_char.getPosition().x, chunli_char.getPosition().y - 70);
-			}
-		};
-
-		if (Keyboard::isKeyPressed((Keyboard::Right)) && (key_press_state & ANYKEY) != ANYKEY && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state = 0;
-			key_press_state = key_press_state | RIGHT;
-			key_press_state = key_press_state | ANYKEY;
-			frame_counter_c = 0;
-			time_frame_accum_c = 5;
-		};
-
-		if (Keyboard::isKeyPressed((Keyboard::Left)) && (key_press_state & ANYKEY) != ANYKEY && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state = 0;
-			key_press_state = key_press_state | LEFT;
-			key_press_state = key_press_state | ANYKEY;
-			frame_counter_c = 0;
-			time_frame_accum_c = 5;
-		};
-
-		if ((key_press_state & RIGHT) == RIGHT && !Keyboard::isKeyPressed(Keyboard::Right)) {
-			key_press_state = key_press_state & (~RIGHT);
-			key_press_state = key_press_state & (~ANYKEY);
-			frame_counter_c = 0;
-			time_frame_accum_c = 5;
-		};
-
-		if ((key_press_state & LEFT) == LEFT && !Keyboard::isKeyPressed(Keyboard::Left)) {
-			key_press_state = key_press_state & (~LEFT);
-			key_press_state = key_press_state & (~ANYKEY);
-			frame_counter_c = 0;
-			time_frame_accum_c = 5;
-		};
-
-		if (Keyboard::isKeyPressed(Keyboard::Down) && (key_press_state & DOWN) != DOWN && (key_press_state & UP) != UP && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state = key_press_state | DOWN;
-			key_press_state = key_press_state | ANYKEY;
-			key_press_state = key_press_state & (~LEFT);
-			key_press_state = key_press_state & (~RIGHT);
-			frame_counter_c = 0;
-			time_frame_accum_c = 5;
-		};
-
-		if ((!Keyboard::isKeyPressed(Keyboard::Down)) && (key_press_state & DOWN) == DOWN && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state = key_press_state & (~DOWN);
-			key_press_state = key_press_state & (~UP);
-			key_press_state = key_press_state & (~ANYKEY);
-			time_frame_accum_c = 5;
-			frame_counter_c = 0;
-		};
-
-		if (Keyboard::isKeyPressed(Keyboard::Up) && (key_press_state & UP) != UP && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state = key_press_state | UP;
-			key_press_state = key_press_state | ANYKEY;
-			key_press_state = key_press_state & (~LEFT);
-			key_press_state = key_press_state & (~RIGHT);
-			pos_x_c = chunli_char.getPosition().x;
-			pos_y_c = chunli_char.getPosition().y;
-			time_frame_accum_c = 5;
-		}
-
-		if ((key_press_state & UP) == UP && !(Keyboard::isKeyPressed(Keyboard::Up)) && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state = key_press_state & (~UP);
-			key_press_state = key_press_state & (~ANYKEY);
-			time_frame_accum_c = 5;
-			if (!((key_press_state & DOWN) == DOWN)) {
-				frame_counter_c = 0;
-			}
-		};
-
-		if (Keyboard::isKeyPressed(Keyboard::PageDown) && (key_press_state_last & PUNCH_C_LIGHT) != PUNCH_C_LIGHT && (key_press_state & UP) != UP && (key_press_state & ANIMATION_ON) != ANIMATION_ON && (key_press_state_r & HURT_R) != HURT_R) {
-			if (((key_press_state & (RIGHT)) == RIGHT)) {
+			if (Keyboard::isKeyPressed(Keyboard::Space) && (key_press_state_last & SPACE_0) != SPACE_0 && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
 				key_press_state = 0;
-				key_press_state = key_press_state | PUNCH_C_HEAVY;
 				key_press_state = key_press_state | ANIMATION_ON;
 				key_press_state = key_press_state | ANYKEY;
-				frame_counter_c = -1;
-				time_frame_accum_c = 5;
-				key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
-				pos_x_c = chunli_char.getPosition().x;
-				pos_y_c = chunli_char.getPosition().y;	//Heavy punch towards front
+				key_press_state_last = key_press_state_last | SPACE_0;
 				chunli_char.setPosition(chunli_char.getPosition().x, 247);
-				chunli_char.setOrigin(72.0 / 2, 87);
-				chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
-				att_type_c = hp;
-			}
-			else if (((key_press_state & (LEFT)) == LEFT)) {
-				key_press_state = 0;
-				key_press_state = key_press_state | PUNCH_C_LIGHT;
-				key_press_state = key_press_state | ANIMATION_ON;
-				key_press_state = key_press_state | ANYKEY;
-				frame_counter_c = -1;
-				time_frame_accum_c = 5;
-				key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
-				pos_x_c = chunli_char.getPosition().x;
-				pos_y_c = chunli_char.getPosition().y;
-				random_bool_store = random_bool_store & (~(1 << 4));	//Light punch but phase 2
-				chunli_char.setPosition(chunli_char.getPosition().x, 247);
-				chunli_char.setOrigin(72.0 / 2, 87);
-				chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
-				att_type_c = mp;
-			}
-			else if (((key_press_state & (DOWN)) == DOWN)) {
-				key_press_state = 0;
-				key_press_state = key_press_state | ANYKEY;
-				key_press_state = key_press_state | DOWN;
-				key_press_state = key_press_state | ANIMATION_ON;
-				key_press_state = key_press_state | PUNCH_C_LIGHT;
-				key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
+				random_bool_store = random_bool_store | (1 << 0);
+				random_bool_store = random_bool_store & (~(1 << 1));
 				frame_counter_c = 0;
 				time_frame_accum_c = 5;
-				pos_x_c = chunli_char.getPosition().x;
-				pos_y_c = chunli_char.getPosition().y;
-				att_type_c = sp;
-			}
-			else {
-				key_press_state = 0;
-				key_press_state = key_press_state | PUNCH_C_LIGHT;
-				key_press_state = key_press_state | ANIMATION_ON;
-				key_press_state = key_press_state | ANYKEY;
-				frame_counter_c = 0;
-				time_frame_accum_c = 5;
-				key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
-				pos_x_c = chunli_char.getPosition().x;
-				pos_y_c = chunli_char.getPosition().y;
-				random_bool_store = random_bool_store | (1 << 4);
-				att_type_c = lp;
-			}
-		};
-
-		if (Keyboard::isKeyPressed(Keyboard::PageUp) && (key_press_state_last & KICK_C_LIGHT) != KICK_C_LIGHT && (key_press_state & UP) != UP && (key_press_state_r & HURT_R) != HURT_R && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
-			if (((key_press_state & (RIGHT)) == RIGHT)) {
-				key_press_state = 0;
-				key_press_state = key_press_state | KICK_C_HEAVY;
-				key_press_state = key_press_state | ANIMATION_ON;
-				key_press_state = key_press_state | ANYKEY;
-				frame_counter_c = -1;
-				time_frame_accum_c = 5;
-				key_press_state_last = key_press_state_last | KICK_C_LIGHT;
-				pos_x_c = chunli_char.getPosition().x;
-				chunli_char.setPosition(pos_x_c, 247);
-				chunli_char.setOrigin(72.0 / 2, 87);
-				chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
-				att_type_c = hk;
-			}
-			else if (((key_press_state & (LEFT)) == LEFT)) {
-				key_press_state = 0;
-				key_press_state = key_press_state | KICK_C_LIGHT;
-				key_press_state = key_press_state | ANIMATION_ON;
-				key_press_state = key_press_state | ANYKEY;
-				frame_counter_c = -1;
-				time_frame_accum_c = 5;
-				key_press_state_last = key_press_state_last | KICK_C_LIGHT;
-				random_bool_store = random_bool_store & (~(1 << 6));
-				pos_x_c = chunli_char.getPosition().x;
-				pos_y_c = chunli_char.getPosition().y;
-				chunli_char.setPosition(chunli_char.getPosition().x, 247);
-				chunli_char.setOrigin(72.0 / 2, 87);
-				chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
-				att_type_c = mk;
-			}
-			else if (((key_press_state & (DOWN)) == DOWN)) {
-				key_press_state = 0;
-				key_press_state = key_press_state | ANYKEY;
-				key_press_state = key_press_state | (DOWN);
-				key_press_state = key_press_state | ANIMATION_ON;
-				key_press_state = key_press_state | KICK_C_LIGHT;
-				key_press_state_last = key_press_state_last | KICK_C_LIGHT;
-				frame_counter_c = 0;
-				time_frame_accum_c = 5;
-				pos_x_c = chunli_char.getPosition().x;
-				pos_y_c = chunli_char.getPosition().y;
-				att_type_c = sk;
-			}
-			else {
-				key_press_state = 0;
-				key_press_state = key_press_state | KICK_C_LIGHT;
-				key_press_state = key_press_state | ANIMATION_ON;
-				key_press_state = key_press_state | ANYKEY;
-				frame_counter_c = 0;
-				time_frame_accum_c = 5;
-				key_press_state_last = key_press_state_last | KICK_C_LIGHT;
-				pos_x_c = chunli_char.getPosition().x;
-				pos_y_c = chunli_char.getPosition().y;
-				random_bool_store = random_bool_store | (1 << 6);
-				att_type_c = lk;
-			}
-		};
-
-		if (key_press_state_last) { //____to prevent abuse of button press____
-			if (!(Keyboard::isKeyPressed(Keyboard::Space))) {
-				key_press_state_last = key_press_state_last & (~SPACE_0);
-			}
-			if (!(Keyboard::isKeyPressed(Keyboard::PageDown))) {
-				key_press_state_last = key_press_state_last & (~PUNCH_C_LIGHT);
-			}
-			if (!(Keyboard::isKeyPressed(Keyboard::PageUp))) {
-				key_press_state_last = key_press_state_last & (~KICK_C_LIGHT);
-			}
-		};
-
-		if (chunli_hitbox.intersects(ryu_damage_box) && (key_press_state & HURT_C) != HURT_C) {
-			key_press_state = 0;
-			key_press_state = key_press_state | ANIMATION_ON;
-			key_press_state = key_press_state | ANYKEY;
-			key_press_state = key_press_state | HURT_C;
-			if ((Keyboard::isKeyPressed(Keyboard::Up))) {
-				key_press_state = key_press_state | UP;
-			}
-			if ((Keyboard::isKeyPressed(Keyboard::Down))) {
-				key_press_state = key_press_state | DOWN;
-			}
-			switch (att_type_r) {
-			case lp:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 12) : (health_c + 4);
-				break;
-			case mp:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 18) : (health_c + 6);
-				break;
-			case hp:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 24) : (health_c + 8);
-				break;
-			case lk:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 15) : (health_c + 5);
-				break;
-			case mk:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 21) : (health_c + 7);
-				break;
-			case hk:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 27) : (health_c + 9);
-				break;
-			case sp:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 8) : (health_c + 2);
-				break;
-			case sk:
-				health_c = ((key_press_state & UP) != UP) ? (health_c + 10) : (health_c + 3);
-				break;
-			}
-			if (health_c > 0) {
-				health_c = 0;
-			}
-			chunli_damage_box.left = -100;
-			frame_counter_c = 0;
-			time_frame_accum_c = 5;
-			chunli_shadow.setTextureRect(IntRect(14, 135, 74, 12));
-			chunli_shadow.setOrigin(74.0 / 2, 12.0 / 2);
-			pos_x_c = chunli_char.getGlobalBounds().left + chunli_char.getGlobalBounds().width / 2;
-			pos_y_c = 247;
-			chunli_char.setOrigin(chunli_char.getGlobalBounds().width / 2, chunli_char.getGlobalBounds().height);
-		};
-
-
-		// _____________________________________________________________________ RYU INPUT___________________________________________________________________________________
-
-
-		if (Keyboard::isKeyPressed(Keyboard::W) && (key_press_state_last_r & _W_) != _W_ && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state_r = 0;
-			key_press_state_r = key_press_state_r | ANIMATION_ON;
-			key_press_state_r = key_press_state_r | ANYKEY;
-			key_press_state_last_r = key_press_state_last_r | _W_;
-			random_bool_store = random_bool_store | (1 << 2);
-			random_bool_store = random_bool_store & (~(1 << 3));
-			frame_counter_r = 0;
-			time_frame_accum_r = 7.5;
-
-			if (Keyboard::isKeyPressed(Keyboard::A) && (key_press_state & HURT_C) != HURT_C) {
-				key_press_state_r = key_press_state_r | _W_L;
-				ryu_char.setPosition(ryu_char.getPosition().x + 16, 194);
-			}
-			else if (Keyboard::isKeyPressed(Keyboard::D)) {
-				key_press_state_r = key_press_state_r | _W_R;
-				ryu_char.setPosition(ryu_char.getPosition().x, 194);
-			}
-			else {
-				key_press_state_r = key_press_state_r | _W_;
-				ryu_char.setTextureRect(IntRect(17, 847, 55, 85));
-				ryu_char.setOrigin(40, 10);
-				ryu_char.setPosition(ryu_char.getPosition().x, 172);
+				if (Keyboard::isKeyPressed(Keyboard::Left)) {
+					key_press_state = key_press_state | SPACE_L;
+					chunli_char.setPosition(chunli_char.getPosition().x, chunli_char.getPosition().y - 45);
+				}
+				else if (Keyboard::isKeyPressed(Keyboard::Right)) {
+					key_press_state = key_press_state | SPACE_R;
+					chunli_char.setPosition(chunli_char.getPosition().x, chunli_char.getPosition().y - 45);
+				}
+				else {
+					key_press_state = key_press_state | SPACE_0;
+					chunli_char.setTextureRect(IntRect(0, 2368, 74, 81));
+					chunli_char.setOrigin(74.0 / 2, 12.0);
+					chunli_char.setPosition(chunli_char.getPosition().x, chunli_char.getPosition().y - 70);
+				}
 			};
-		};
 
-		if (Keyboard::isKeyPressed(Keyboard::S) && ((key_press_state_r & ANYKEY) != ANYKEY) && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state_r = key_press_state_r | _S_;
-			key_press_state_r = key_press_state_r | ANYKEY;
-			key_press_state_r = key_press_state_r | ANIMATION_ON;
-			key_press_state_r = key_press_state_r & (~_A_);
-			key_press_state_r = key_press_state_r & (~_D_);
-			frame_counter_r = 0;
-			time_frame_accum_r = 7.5;
-			pos_x_r = ryu_char.getPosition().x;
-			pos_y_r = ryu_char.getPosition().y;
+			if (Keyboard::isKeyPressed((Keyboard::Right)) && (key_press_state & ANYKEY) != ANYKEY && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state = 0;
+				key_press_state = key_press_state | RIGHT;
+				key_press_state = key_press_state | ANYKEY;
+				frame_counter_c = 0;
+				time_frame_accum_c = 5;
+			};
+
+			if (Keyboard::isKeyPressed((Keyboard::Left)) && (key_press_state & ANYKEY) != ANYKEY && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state = 0;
+				key_press_state = key_press_state | LEFT;
+				key_press_state = key_press_state | ANYKEY;
+				frame_counter_c = 0;
+				time_frame_accum_c = 5;
+			};
+
+			if ((key_press_state & RIGHT) == RIGHT && !Keyboard::isKeyPressed(Keyboard::Right)) {
+				key_press_state = key_press_state & (~RIGHT);
+				key_press_state = key_press_state & (~ANYKEY);
+				frame_counter_c = 0;
+				time_frame_accum_c = 5;
+			};
+
+			if ((key_press_state & LEFT) == LEFT && !Keyboard::isKeyPressed(Keyboard::Left)) {
+				key_press_state = key_press_state & (~LEFT);
+				key_press_state = key_press_state & (~ANYKEY);
+				frame_counter_c = 0;
+				time_frame_accum_c = 5;
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::Down) && (key_press_state & DOWN) != DOWN && (key_press_state & UP) != UP && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state = key_press_state | DOWN;
+				key_press_state = key_press_state | ANYKEY;
+				key_press_state = key_press_state & (~LEFT);
+				key_press_state = key_press_state & (~RIGHT);
+				frame_counter_c = 0;
+				time_frame_accum_c = 5;
+			};
+
+			if ((!Keyboard::isKeyPressed(Keyboard::Down)) && (key_press_state & DOWN) == DOWN && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state = key_press_state & (~DOWN);
+				key_press_state = key_press_state & (~UP);
+				key_press_state = key_press_state & (~ANYKEY);
+				time_frame_accum_c = 5;
+				frame_counter_c = 0;
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::Up) && (key_press_state & UP) != UP && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state = key_press_state | UP;
+				key_press_state = key_press_state | ANYKEY;
+				key_press_state = key_press_state & (~LEFT);
+				key_press_state = key_press_state & (~RIGHT);
+				pos_x_c = chunli_char.getPosition().x;
+				pos_y_c = chunli_char.getPosition().y;
+				time_frame_accum_c = 5;
+			}
+
+			if ((key_press_state & UP) == UP && !(Keyboard::isKeyPressed(Keyboard::Up)) && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state = key_press_state & (~UP);
+				key_press_state = key_press_state & (~ANYKEY);
+				time_frame_accum_c = 5;
+				if (!((key_press_state & DOWN) == DOWN)) {
+					frame_counter_c = 0;
+				}
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::PageDown) && (key_press_state_last & PUNCH_C_LIGHT) != PUNCH_C_LIGHT && (key_press_state & UP) != UP && (key_press_state & ANIMATION_ON) != ANIMATION_ON && (key_press_state_r & HURT_R) != HURT_R) {
+				if (((key_press_state & (RIGHT)) == RIGHT)) {
+					key_press_state = 0;
+					key_press_state = key_press_state | PUNCH_C_HEAVY;
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | ANYKEY;
+					frame_counter_c = -1;
+					time_frame_accum_c = 5;
+					key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
+					pos_x_c = chunli_char.getPosition().x;
+					pos_y_c = chunli_char.getPosition().y;	//Heavy punch towards front
+					chunli_char.setPosition(chunli_char.getPosition().x, 247);
+					chunli_char.setOrigin(72.0 / 2, 87);
+					chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
+				}
+				else if (((key_press_state & (LEFT)) == LEFT)) {
+					key_press_state = 0;
+					key_press_state = key_press_state | PUNCH_C_LIGHT;
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | ANYKEY;
+					frame_counter_c = -1;
+					time_frame_accum_c = 5;
+					key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
+					pos_x_c = chunli_char.getPosition().x;
+					pos_y_c = chunli_char.getPosition().y;
+					random_bool_store = random_bool_store & (~(1 << 4));	//Light punch but phase 2
+					chunli_char.setPosition(chunli_char.getPosition().x, 247);
+					chunli_char.setOrigin(72.0 / 2, 87);
+					chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
+				}
+				else if (((key_press_state & (DOWN)) == DOWN)) {
+					key_press_state = 0;
+					key_press_state = key_press_state | ANYKEY;
+					key_press_state = key_press_state | DOWN;
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | PUNCH_C_LIGHT;
+					key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
+					frame_counter_c = 0;
+					time_frame_accum_c = 5;
+					pos_x_c = chunli_char.getPosition().x;
+					pos_y_c = chunli_char.getPosition().y;
+				}
+				else {
+					key_press_state = 0;
+					key_press_state = key_press_state | PUNCH_C_LIGHT;
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | ANYKEY;
+					frame_counter_c = 0;
+					time_frame_accum_c = 5;
+					key_press_state_last = key_press_state_last | PUNCH_C_LIGHT;
+					pos_x_c = chunli_char.getPosition().x;
+					pos_y_c = chunli_char.getPosition().y;
+					random_bool_store = random_bool_store | (1 << 4);
+				}
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::PageUp) && (key_press_state_last & KICK_C_LIGHT) != KICK_C_LIGHT && (key_press_state & UP) != UP && (key_press_state_r & HURT_R) != HURT_R && (key_press_state & ANIMATION_ON) != ANIMATION_ON) {
+				if (((key_press_state & (RIGHT)) == RIGHT)) {
+					key_press_state = 0;
+					key_press_state = key_press_state | KICK_C_HEAVY;
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | ANYKEY;
+					frame_counter_c = -1;
+					time_frame_accum_c = 5;
+					key_press_state_last = key_press_state_last | KICK_C_LIGHT;
+					pos_x_c = chunli_char.getPosition().x;
+					chunli_char.setPosition(pos_x_c, 247);
+					chunli_char.setOrigin(72.0 / 2, 87);
+					chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
+				}
+				else if (((key_press_state & (LEFT)) == LEFT)) {
+					key_press_state = 0;
+					key_press_state = key_press_state | KICK_C_LIGHT;
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | ANYKEY;
+					frame_counter_c = -1;
+					time_frame_accum_c = 5;
+					key_press_state_last = key_press_state_last | KICK_C_LIGHT;
+					random_bool_store = random_bool_store & (~(1 << 6));
+					pos_x_c = chunli_char.getPosition().x;
+					pos_y_c = chunli_char.getPosition().y;
+					chunli_char.setPosition(chunli_char.getPosition().x, 247);
+					chunli_char.setOrigin(72.0 / 2, 87);
+					chunli_char.setTextureRect(IntRect(16, 32, 80, 87));
+				}
+				else if (((key_press_state & (DOWN)) == DOWN)) {
+					key_press_state = 0;
+					key_press_state = key_press_state | ANYKEY;
+					key_press_state = key_press_state | (DOWN);
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | KICK_C_LIGHT;
+					key_press_state_last = key_press_state_last | KICK_C_LIGHT;
+					frame_counter_c = 0;
+					time_frame_accum_c = 5;
+					pos_x_c = chunli_char.getPosition().x;
+					pos_y_c = chunli_char.getPosition().y;
+				}
+				else {
+					key_press_state = 0;
+					key_press_state = key_press_state | KICK_C_LIGHT;
+					key_press_state = key_press_state | ANIMATION_ON;
+					key_press_state = key_press_state | ANYKEY;
+					frame_counter_c = 0;
+					time_frame_accum_c = 5;
+					key_press_state_last = key_press_state_last | KICK_C_LIGHT;
+					pos_x_c = chunli_char.getPosition().x;
+					pos_y_c = chunli_char.getPosition().y;
+					random_bool_store = random_bool_store | (1 << 6);
+				}
+			};
+
+			if (key_press_state_last) { //____to prevent abuse of button press____
+				if (!(Keyboard::isKeyPressed(Keyboard::Space))) {
+					key_press_state_last = key_press_state_last & (~SPACE_0);
+				}
+				if (!(Keyboard::isKeyPressed(Keyboard::PageDown))) {
+					key_press_state_last = key_press_state_last & (~PUNCH_C_LIGHT);
+				}
+				if (!(Keyboard::isKeyPressed(Keyboard::PageUp))) {
+					key_press_state_last = key_press_state_last & (~KICK_C_LIGHT);
+				}
+			};
+
+			if (chunli_hitbox.intersects(ryu_damage_box) && (key_press_state & HURT_C) != HURT_C) {
+				key_press_state = key_press_state & (UP | DOWN);
+				key_press_state = key_press_state | ANIMATION_ON;
+				key_press_state = key_press_state | ANYKEY;
+				key_press_state = key_press_state | HURT_C;
+				switch (att_type_r) {
+				case lp:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 3) : (health_c + 1);
+					break;
+				case mp:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 5) : (health_c + 2);
+					break;
+				case hp:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 6) : (health_c + 3);
+					break;
+				case lk:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 5) : (health_c + 2);
+					break;
+				case mk:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 6) : (health_c + 3);
+					break;
+				case hk:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 7) : (health_c + 4);
+					break;
+				case sp:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 2) : (health_c + 1);
+					break;
+				case sk:
+					health_c = ((key_press_state & UP) != UP) ? (health_c + 3) : (health_c + 2);
+					break;
+				}
+				if (health_c > 0) {
+					health_c = 0;
+					key_press_state = GAMEOVER;
+					x = 0;
+				}
+				chunli_damage_box.left = -100;
+				frame_counter_c = 0;
+				time_frame_accum_c = 5;
+				chunli_shadow.setTextureRect(IntRect(14, 135, 74, 12));
+				chunli_shadow.setOrigin(74.0 / 2, 12.0 / 2);
+				pos_x_c = chunli_char.getGlobalBounds().left + chunli_char.getGlobalBounds().width / 2;
+				pos_y_c = 247;
+				chunli_char.setOrigin(chunli_char.getGlobalBounds().width / 2, chunli_char.getGlobalBounds().height);
+			};
+
+
+			// _____________________________________________________________________ RYU INPUT___________________________________________________________________________________
+
+
+			if (Keyboard::isKeyPressed(Keyboard::W) && (key_press_state_last_r & _W_) != _W_ && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state_r = 0;
+				key_press_state_r = key_press_state_r | ANIMATION_ON;
+				key_press_state_r = key_press_state_r | ANYKEY;
+				key_press_state_last_r = key_press_state_last_r | _W_;
+				random_bool_store = random_bool_store | (1 << 2);
+				random_bool_store = random_bool_store & (~(1 << 3));
+				frame_counter_r = 0;
+				time_frame_accum_r = 7.5;
+
+				if (Keyboard::isKeyPressed(Keyboard::A) && (key_press_state & HURT_C) != HURT_C) {
+					key_press_state_r = key_press_state_r | _W_L;
+					ryu_char.setPosition(ryu_char.getPosition().x + 16, 194);
+				}
+				else if (Keyboard::isKeyPressed(Keyboard::D)) {
+					key_press_state_r = key_press_state_r | _W_R;
+					ryu_char.setPosition(ryu_char.getPosition().x, 194);
+				}
+				else {
+					key_press_state_r = key_press_state_r | _W_;
+					ryu_char.setTextureRect(IntRect(17, 847, 55, 85));
+					ryu_char.setOrigin(40, 10);
+					ryu_char.setPosition(ryu_char.getPosition().x, 172);
+				};
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::S) && ((key_press_state_r & ANYKEY) != ANYKEY) && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state_r = key_press_state_r | _S_;
+				key_press_state_r = key_press_state_r | ANYKEY;
+				key_press_state_r = key_press_state_r | ANIMATION_ON;
+				key_press_state_r = key_press_state_r & (~_A_);
+				key_press_state_r = key_press_state_r & (~_D_);
+				frame_counter_r = 0;
+				time_frame_accum_r = 7.5;
+				pos_x_r = ryu_char.getPosition().x;
+				pos_y_r = ryu_char.getPosition().y;
+			}
+
+			if ((!Keyboard::isKeyPressed(Keyboard::S)) && (key_press_state_r & _S_) == _S_ && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state_r = key_press_state_r & (~_S_);
+				key_press_state_r = key_press_state_r & (~_Q_);
+				key_press_state_r = key_press_state_r & (~ANYKEY);
+				ryu_char.setPosition(pos_x_r, pos_y_r);
+				time_frame_accum_r = 7.5;
+				frame_counter_r = 0;
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::Q) && (key_press_state_r & _Q_) != _Q_ && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state_r = key_press_state_r | _Q_;
+				key_press_state_r = key_press_state_r | ANYKEY;
+				key_press_state_r = key_press_state_r & (~_A_);
+				key_press_state_r = key_press_state_r & (~_D_);
+				pos_x_r = ryu_char.getPosition().x;
+				pos_y_r = ryu_char.getPosition().y;
+				time_frame_accum_r = 7.5;
+			};
+
+			if ((key_press_state_r & _Q_) == _Q_ && !(Keyboard::isKeyPressed(Keyboard::Q)) && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state_r = key_press_state_r & (~_Q_);
+				key_press_state_r = key_press_state_r & (~ANYKEY);
+				ryu_char.setPosition(pos_x_r, ryu_char.getPosition().y);
+				if ((key_press_state_r & _S_) == _S_) {
+					frame_counter_r = 0;
+				}
+				time_frame_accum_r = 7.5;
+			};
+
+			if (Keyboard::isKeyPressed((Keyboard::D)) && (key_press_state_r & ANYKEY) != ANYKEY && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state_r = 0;
+				key_press_state_r = key_press_state_r | _D_;
+				key_press_state_r = key_press_state_r | ANYKEY;
+				frame_counter_r = 0;
+				time_frame_accum_r = 7.5;
+			};
+
+			if (Keyboard::isKeyPressed((Keyboard::A)) && (key_press_state_r & ANYKEY) != ANYKEY && (key_press_state & HURT_C) != HURT_C && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				key_press_state_r = 0;
+				key_press_state_r = key_press_state_r | _A_;
+				key_press_state_r = key_press_state_r | ANYKEY;
+				frame_counter_r = 0;
+				time_frame_accum_r = 7.5;
+				pos_x_r = ryu_char.getPosition().x;
+				ryu_char.setPosition(ryu_char.getPosition().x - 14, ryu_char.getPosition().y);
+			};
+
+			if ((key_press_state_r & _A_) == _A_ && !Keyboard::isKeyPressed(Keyboard::A)) {
+				key_press_state_r = key_press_state_r & (~_A_);
+				key_press_state_r = key_press_state_r & (~ANYKEY);
+				frame_counter_r = 0;
+				time_frame_accum_r = 7.5;
+				ryu_char.setPosition(pos_x_r, 168);
+			};
+
+			if ((key_press_state_r & _D_) == _D_ && !Keyboard::isKeyPressed(Keyboard::D)) {
+				key_press_state_r = key_press_state_r & (~_D_);
+				key_press_state_r = key_press_state_r & (~ANYKEY);
+				frame_counter_r = 0;
+				time_frame_accum_r = 7.5;
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::E) && (key_press_state_last_r & PUNCH_R_LIGHT) != PUNCH_R_LIGHT && (key_press_state_r & _Q_) != _Q_ && (key_press_state & HURT_C) != HURT_C && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+				if (((key_press_state_r & (_A_)) == _A_)) {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | PUNCH_R_HEAVY;
+					key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
+					time_frame_accum_r = 7.5;
+					frame_counter_r = 0;
+					ryu_char.setPosition(pos_x_r, 167);
+				}
+				else if (((key_press_state_r & (_D_)) == _D_)) {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | PUNCH_R_LIGHT;
+					key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
+					time_frame_accum_r = 7.5;
+					frame_counter_r = -1;
+					pos_x_r = ryu_char.getPosition().x;
+					pos_y_r = ryu_char.getPosition().y;
+					random_bool_store = random_bool_store & (~(1 << 5));
+				}
+				else if (((key_press_state_r & (_S_)) == _S_)) {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | (_S_);
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | PUNCH_R_LIGHT;
+					key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
+					frame_counter_r = 0;
+					time_frame_accum_r = 7.5;
+					pos_x_r = ryu_char.getPosition().x;
+					pos_y_r = ryu_char.getPosition().y;
+				}
+				else {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | PUNCH_R_LIGHT;
+					key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
+					random_bool_store = random_bool_store | (1 << 5);
+					time_frame_accum_r = 7.5;
+					frame_counter_r = 0;
+					pos_x_r = ryu_char.getPosition().x;
+					pos_y_r = ryu_char.getPosition().y;
+				}
+			};
+
+			if (Keyboard::isKeyPressed(Keyboard::R) && (key_press_state_last_r & KICK_R_LIGHT) != KICK_R_LIGHT && (key_press_state_r & _Q_) != _Q_ && (key_press_state & HURT_C) != HURT_C && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
+
+				if (((key_press_state_r & (_A_)) == _A_)) {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | KICK_R_HEAVY;
+					key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
+					time_frame_accum_r = 7.5;
+					frame_counter_r = 0;
+					ryu_char.setTextureRect(IntRect(0, 3, 59, 90));
+					ryu_char.setOrigin(36, 10);
+					ryu_char.setPosition(pos_x_r, 167);
+				}
+				else if (((key_press_state_r & (_D_)) == _D_)) {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | KICK_R_LIGHT;
+					key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
+					time_frame_accum_r = 7.5;
+					frame_counter_r = -1;
+					random_bool_store = random_bool_store & (~(1 << 7));
+					pos_x_r = ryu_char.getPosition().x;
+					pos_y_r = ryu_char.getPosition().y;
+					ryu_char.setTextureRect(IntRect(0, 3, 59, 90));
+					ryu_char.setOrigin(36, 10);
+					ryu_char.setPosition(ryu_char.getPosition().x, 167);
+				}
+				else if (((key_press_state_r & (_S_)) == _S_)) {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | (_S_);
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | KICK_R_LIGHT;
+					key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
+					frame_counter_r = 0;
+					time_frame_accum_r = 7.5;
+					pos_x_r = ryu_char.getPosition().x;
+					pos_y_r = ryu_char.getPosition().y;
+				}
+				else {
+					key_press_state_r = 0;
+					key_press_state_r = key_press_state_r | ANYKEY;
+					key_press_state_r = key_press_state_r | ANIMATION_ON;
+					key_press_state_r = key_press_state_r | KICK_R_LIGHT;
+					key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
+					time_frame_accum_r = 7.5;
+					frame_counter_r = 0;
+					random_bool_store = random_bool_store | (1 << 7);
+					pos_x_r = ryu_char.getPosition().x;
+					pos_y_r = ryu_char.getPosition().y;
+				}
+			};
+
+			if (key_press_state_last_r) { //____to prevent abuse of button press____
+				if (!(Keyboard::isKeyPressed(Keyboard::W))) {
+					key_press_state_last_r = key_press_state_last_r & (~_W_);
+				}
+				if (!(Keyboard::isKeyPressed(Keyboard::E))) {
+					key_press_state_last_r = key_press_state_last_r & (~PUNCH_R_LIGHT);
+				}
+				if (!(Keyboard::isKeyPressed(Keyboard::R))) {
+					key_press_state_last_r = key_press_state_last_r & (~KICK_R_LIGHT);
+				}
+			}
+
+			if (ryu_hitbox.intersects(chunli_damage_box) && (key_press_state_r & HURT_R) != HURT_R) {
+				key_press_state_r = key_press_state_r & (_S_ | _Q_);
+				key_press_state_r = key_press_state_r | ANIMATION_ON;
+				key_press_state_r = key_press_state_r | ANYKEY;
+				key_press_state_r = key_press_state_r | HURT_R;
+				switch (att_type_c) {
+				case lp:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 3) : (health_r - 1);
+					break;
+				case mp:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 5) : (health_r - 2);
+					break;
+				case hp:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 6) : (health_r - 3);
+					break;
+				case lk:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 5) : (health_r - 2);
+					break;
+				case mk:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 6) : (health_r - 3);
+					break;
+				case hk:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 7) : (health_r - 4);
+					break;
+				case sp:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 2) : (health_r - 1);
+					break;
+				case sk:
+					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 3) : (health_r - 2);
+					break;
+				}
+				if (health_r < 0) {
+					health_r = 0;
+					key_press_state_r = GAMEOVER;
+				}
+				ryu_damage_box.left = -100;
+				frame_counter_r = 0;
+				time_frame_accum_r = 7.5;
+				pos_x_r = ryu_char.getPosition().x;
+				pos_y_r = ryu_char.getPosition().y;
+				ryu_char.setPosition(ryu_char.getGlobalBounds().left + ryu_char.getGlobalBounds().width / 2, 247);
+				ryu_char.setOrigin(ryu_char.getGlobalBounds().width / 2, ryu_char.getGlobalBounds().height);
+			}
+
 		}
 
-		if ((!Keyboard::isKeyPressed(Keyboard::S)) && (key_press_state_r & _S_) == _S_ && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state_r = key_press_state_r & (~_S_);
-			key_press_state_r = key_press_state_r & (~_Q_);
-			key_press_state_r = key_press_state_r & (~ANYKEY);
-			ryu_char.setPosition(pos_x_r, pos_y_r);
-			time_frame_accum_r = 7.5;
-			frame_counter_r = 0;
-		};
-
-		if (Keyboard::isKeyPressed(Keyboard::Q) && (key_press_state_r & _Q_) != _Q_ && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state_r = key_press_state_r | _Q_;
-			key_press_state_r = key_press_state_r | ANYKEY;
-			key_press_state_r = key_press_state_r & (~_A_);
-			key_press_state_r = key_press_state_r & (~_D_);
-			pos_x_r = ryu_char.getPosition().x;
-			pos_y_r = ryu_char.getPosition().y;
-			time_frame_accum_r = 7.5;
-		};
-
-		if ((key_press_state_r & _Q_) == _Q_ && !(Keyboard::isKeyPressed(Keyboard::Q)) && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state_r = key_press_state_r & (~_Q_);
-			key_press_state_r = key_press_state_r & (~ANYKEY);
-			ryu_char.setPosition(pos_x_r, ryu_char.getPosition().y);
-			if ((key_press_state_r & _S_) == _S_) {
-				frame_counter_r = 0;
-			}
-			time_frame_accum_r = 7.5;
-		};
-
-		if (Keyboard::isKeyPressed((Keyboard::D)) && (key_press_state_r & ANYKEY) != ANYKEY && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state_r = 0;
-			key_press_state_r = key_press_state_r | _D_;
-			key_press_state_r = key_press_state_r | ANYKEY;
+		else if (key_press_state == GAMEOVER && key_press_state_r == 0) {
+			key_press_state_r = -1;
 			frame_counter_r = 0;
 			time_frame_accum_r = 7.5;
-		};
-
-		if (Keyboard::isKeyPressed((Keyboard::A)) && (key_press_state_r & ANYKEY) != ANYKEY && (key_press_state & HURT_C) != HURT_C && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			key_press_state_r = 0;
-			key_press_state_r = key_press_state_r | _A_;
-			key_press_state_r = key_press_state_r | ANYKEY;
-			frame_counter_r = 0;
-			time_frame_accum_r = 7.5;
-			pos_x_r = ryu_char.getPosition().x;
-			ryu_char.setPosition(ryu_char.getPosition().x - 14, ryu_char.getPosition().y);
-		};
-
-		if ((key_press_state_r & _A_) == _A_ && !Keyboard::isKeyPressed(Keyboard::A)) {
-			key_press_state_r = key_press_state_r & (~_A_);
-			key_press_state_r = key_press_state_r & (~ANYKEY);
-			frame_counter_r = 0;
-			time_frame_accum_r = 7.5;
-			ryu_char.setPosition(pos_x_r, 168);
-		};
-
-		if ((key_press_state_r & _D_) == _D_ && !Keyboard::isKeyPressed(Keyboard::D)) {
-			key_press_state_r = key_press_state_r & (~_D_);
-			key_press_state_r = key_press_state_r & (~ANYKEY);
-			frame_counter_r = 0;
-			time_frame_accum_r = 7.5;
-		};
-
-		if (Keyboard::isKeyPressed(Keyboard::E) && (key_press_state_last_r & PUNCH_R_LIGHT) != PUNCH_R_LIGHT && (key_press_state_r & _Q_) != _Q_ && (key_press_state & HURT_C) != HURT_C && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-			if (((key_press_state_r & (_A_)) == _A_)) {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | PUNCH_R_HEAVY;
-				key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
-				time_frame_accum_r = 7.5;
-				frame_counter_r = 0;
-				ryu_char.setPosition(pos_x_r, 167);
-				att_type_r = hp;
-			}
-			else if (((key_press_state_r & (_D_)) == _D_)) {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | PUNCH_R_LIGHT;
-				key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
-				time_frame_accum_r = 7.5;
-				frame_counter_r = -1;
-				pos_x_r = ryu_char.getPosition().x;
-				pos_y_r = ryu_char.getPosition().y;
-				random_bool_store = random_bool_store & (~(1 << 5));
-				att_type_r = mp;
-			}
-			else if (((key_press_state_r & (_S_)) == _S_)) {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | (_S_);
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | PUNCH_R_LIGHT;
-				key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
-				frame_counter_r = 0;
-				time_frame_accum_r = 7.5;
-				pos_x_r = ryu_char.getPosition().x;
-				pos_y_r = ryu_char.getPosition().y;
-				att_type_r = sp;
-			}
-			else {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | PUNCH_R_LIGHT;
-				key_press_state_last_r = key_press_state_last_r | PUNCH_R_LIGHT;
-				random_bool_store = random_bool_store | (1 << 5);
-				time_frame_accum_r = 7.5;
-				frame_counter_r = 0;
-				pos_x_r = ryu_char.getPosition().x;
-				pos_y_r = ryu_char.getPosition().y;
-				att_type_r = lp;
-			}
-		};
-
-		if (Keyboard::isKeyPressed(Keyboard::R) && (key_press_state_last_r & KICK_R_LIGHT) != KICK_R_LIGHT && (key_press_state_r & _Q_) != _Q_ && (key_press_state & HURT_C) != HURT_C && (key_press_state_r & ANIMATION_ON) != ANIMATION_ON) {
-
-			if (((key_press_state_r & (_A_)) == _A_)) {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | KICK_R_HEAVY;
-				key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
-				time_frame_accum_r = 7.5;
-				frame_counter_r = 0;
-				ryu_char.setTextureRect(IntRect(0, 3, 59, 90));
-				ryu_char.setOrigin(36, 10);
-				ryu_char.setPosition(pos_x_r, 167);
-				att_type_r = hk;
-			}
-			else if (((key_press_state_r & (_D_)) == _D_)) {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | KICK_R_LIGHT;
-				key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
-				time_frame_accum_r = 7.5;
-				frame_counter_r = -1;
-				random_bool_store = random_bool_store & (~(1 << 7));
-				pos_x_r = ryu_char.getPosition().x;
-				pos_y_r = ryu_char.getPosition().y;
-				ryu_char.setTextureRect(IntRect(0, 3, 59, 90));
-				ryu_char.setOrigin(36, 10);
-				ryu_char.setPosition(ryu_char.getPosition().x, 167);
-				att_type_r = mk;
-			}
-			else if (((key_press_state_r & (_S_)) == _S_)) {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | (_S_);
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | KICK_R_LIGHT;
-				key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
-				frame_counter_r = 0;
-				time_frame_accum_r = 7.5;
-				pos_x_r = ryu_char.getPosition().x;
-				pos_y_r = ryu_char.getPosition().y;
-				att_type_r = sk;
-			}
-			else {
-				key_press_state_r = 0;
-				key_press_state_r = key_press_state_r | ANYKEY;
-				key_press_state_r = key_press_state_r | ANIMATION_ON;
-				key_press_state_r = key_press_state_r | KICK_R_LIGHT;
-				key_press_state_last_r = key_press_state_last_r | KICK_R_LIGHT;
-				time_frame_accum_r = 7.5;
-				frame_counter_r = 0;
-				random_bool_store = random_bool_store | (1 << 7);
-				pos_x_r = ryu_char.getPosition().x;
-				pos_y_r = ryu_char.getPosition().y;
-				att_type_r = lk;
-			}
-		};
-
-		if (key_press_state_last_r) { //____to prevent abuse of button press____
-			if (!(Keyboard::isKeyPressed(Keyboard::W))) {
-				key_press_state_last_r = key_press_state_last_r & (~_W_);
-			}
-			if (!(Keyboard::isKeyPressed(Keyboard::E))) {
-				key_press_state_last_r = key_press_state_last_r & (~PUNCH_R_LIGHT);
-			}
-			if (!(Keyboard::isKeyPressed(Keyboard::R))) {
-				key_press_state_last_r = key_press_state_last_r & (~KICK_R_LIGHT);
-			}
+			x = 0;
+			ryu_char.setOrigin((ryu_char.getGlobalBounds().width) / 2, ryu_char.getGlobalBounds().height);
+			ryu_char.setPosition(ryu_char.getGlobalBounds().left + ((ryu_char.getGlobalBounds().width) / 2), 247);
 		}
-
-		if (ryu_hitbox.intersects(chunli_damage_box) && (key_press_state_r & HURT_R) != HURT_R) {
-			key_press_state_r = key_press_state_r & (_S_ | _Q_);
-			key_press_state_r = key_press_state_r | ANIMATION_ON;
-			key_press_state_r = key_press_state_r | ANYKEY;
-			key_press_state_r = key_press_state_r | HURT_R;
-			switch (att_type_c) {
-			case lp:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 12) : (health_r - 4);
-				break;
-			case mp:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 18) : (health_r - 6);
-				break;
-			case hp:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 24) : (health_r - 8);
-				break;
-			case lk:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 15) : (health_r - 5);
-				break;
-			case mk:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 21) : (health_r - 7);
-				break;
-			case hk:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 27) : (health_r - 9);
-				break;
-			case sp:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 8) : (health_r - 2);
-				break;
-			case sk:
-				health_r = ((key_press_state & UP) != UP) ? (health_r - 10) : (health_r - 3);
-				break;
-			}
-			if (health_r < 0) {
-				health_r = 0;
-			}
-			ryu_damage_box.left = -100;
-			frame_counter_r = 0;
-			time_frame_accum_r = 7.5;
-			pos_x_r = ryu_char.getPosition().x;
-			pos_y_r = ryu_char.getPosition().y;
-			ryu_char.setPosition(ryu_char.getGlobalBounds().left + ryu_char.getGlobalBounds().width / 2, 247);
-			ryu_char.setOrigin(ryu_char.getGlobalBounds().width / 2, ryu_char.getGlobalBounds().height);
-		}
-
 
 		//_________________CHUNLI ANIMATION LOOP ONLY_____________________
 
@@ -2745,34 +2887,38 @@ int main() {
 				chunli_jump_animation_R(chunli_char, frame_counter_c, random_bool_store, key_press_state, dt, pos_x_c, pos_y_c, ryu_char, time_frame_accum_c, chunli_shadow);
 				break;
 			case 2305:
-				chunli_light_punch(chunli_char, time_frame_accum_c, frame_counter_c, key_press_state, random_bool_store, pos_x_c, pos_y_c, chunli_shadow, chunli_damage_box);
+				chunli_light_punch(chunli_char, time_frame_accum_c, frame_counter_c, key_press_state, random_bool_store, pos_x_c, pos_y_c, chunli_shadow, chunli_damage_box, att_type_c);
 				break;
 			case 2321:
-				chunli_sit_punch(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_damage_box);
+				chunli_sit_punch(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_damage_box, att_type_c);
 				break;
 			case 4353:
-				chunli_light_kick(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, random_bool_store, chunli_damage_box);
+				chunli_light_kick(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, random_bool_store, chunli_damage_box, att_type_c);
 				break;
 			case 4369:
-				chunli_sit_kick(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_damage_box);
+				chunli_sit_kick(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_damage_box, att_type_c);
 				break;
 			case 8449:
-				chunli_heavy_punch(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_shadow, chunli_damage_box);
+				chunli_heavy_punch(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_shadow, chunli_damage_box, att_type_c);
 				break;
 			case 16641:
-				chunli_heavy_kick(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_damage_box);
+				chunli_heavy_kick(chunli_char, frame_counter_c, time_frame_accum_c, key_press_state, pos_x_c, pos_y_c, chunli_damage_box, att_type_c);
 				break;
 			case 33025:
-				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow);
+				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow, att_type_c);
 				break;
 			case 33041:
-				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow);
+				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow, att_type_c);
 				break;
 			case 33057:
-				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow);
+				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow, att_type_c);
 				break;
 			case 33073:
-				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow);
+				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow, att_type_c);
+				break;
+			case 16777216:
+				chunli_die(chunli_char, frame_counter_c, pos_x_c, pos_y_c, hit, ryu_damage_box, ryu_char);
+				break;
 			};
 
 			chunli_shadow.setPosition(chunli_char.getGlobalBounds().left + chunli_char.getGlobalBounds().width / 2, chunli_shadow.getPosition().y);
@@ -2829,34 +2975,37 @@ int main() {
 				ryu_jump_animation_R(ryu_char, frame_counter_r, random_bool_store, key_press_state_r, ryu_shadow, time_frame_accum_r, chunli_char);
 				break;
 			case 2305:
-				ryu_light_punch(ryu_char, frame_counter_r, key_press_state_r, random_bool_store, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box);
+				ryu_light_punch(ryu_char, frame_counter_r, key_press_state_r, random_bool_store, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box, att_type_r);
 				break;
 			case 2321:
-				ryu_sit_punch(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, x, ryu_damage_box);
+				ryu_sit_punch(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, x, ryu_damage_box, att_type_r);
 				break;
 			case 4353:
-				ryu_light_kick(ryu_char, frame_counter_r, key_press_state_r, random_bool_store, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box);
+				ryu_light_kick(ryu_char, frame_counter_r, key_press_state_r, random_bool_store, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box, att_type_r);
 				break;
 			case 4369:
-				ryu_sit_kick(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, ryu_damage_box);
+				ryu_sit_kick(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, ryu_damage_box, att_type_r);
 				break;
 			case 8449:
-				ryu_heavy_punch(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box);
+				ryu_heavy_punch(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box, att_type_r);
 				break;
 			case 16641:
-				ryu_heavy_kick(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box);
+				ryu_heavy_kick(ryu_char, frame_counter_r, key_press_state_r, time_frame_accum_r, pos_x_r, pos_y_r, ryu_shadow, ryu_damage_box, att_type_r);
 				break;
 			case 33025:
-				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box);
+				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box, att_type_r);
 				break;
 			case 33041:
-				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box);
+				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box, att_type_r);
 				break;
 			case 33057:
-				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box);
+				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box, att_type_r);
 				break;
 			case 33073:
-				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box);
+				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box, att_type_r);
+				break;
+			case (-1):
+				ryu_celeb(ryu_char, frame_counter_r, pos_x_r, pos_y_r, x);
 				break;
 			};
 
@@ -2891,6 +3040,8 @@ int main() {
 		bg_stage.draw(health_bar_c);
 		bg_stage.draw(chunli_health_outline);
 		bg_stage.draw(ryu_health_outline);
+		bg_stage.draw(name_r);
+		bg_stage.draw(name_c);
 		bg_stage.display();
 
 		bg_stage.setSmooth(false);
