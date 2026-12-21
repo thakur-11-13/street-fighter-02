@@ -1171,6 +1171,74 @@ void chunli_die(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, float
 
 }
 
+void chunli_celeb(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, float& pos_y_c, int& x) {
+
+	frame_counter_c = frame_counter_c + 1;
+
+	switch (frame_counter_c) {
+	case 1:
+		chunli_char.setTextureRect(IntRect(97, 4133, 68, 97));
+		chunli_char.setOrigin(34, 97);
+		chunli_char.setPosition(pos_x_c, 247);
+		break;
+	case 20:
+		chunli_char.setTextureRect(IntRect(172, 4128, 50, 102));
+		chunli_char.setOrigin(25, 102);
+		chunli_char.setPosition(pos_x_c - 1, 247);
+		break;
+	case 39:
+		chunli_char.setTextureRect(IntRect(229, 4102, 74, 128));
+		chunli_char.setOrigin(37, 128);
+		break;
+	case 67:
+		chunli_char.setTextureRect(IntRect(311, 4118, 74, 112));
+		chunli_char.setOrigin(34, 112);
+		chunli_char.setPosition(pos_x_c - 3, 220);
+		break;
+	case 97:
+		chunli_char.setTextureRect(IntRect(393, 4129, 74, 101));
+		chunli_char.setOrigin(37, 101);
+		chunli_char.setPosition(pos_x_c, 207);
+		break;
+	case 133:
+		chunli_char.setTextureRect(IntRect(311, 4118, 74, 112));
+		chunli_char.setOrigin(34, 112);
+		chunli_char.setPosition(pos_x_c - 3, 220);
+		break;
+	case 163:
+		chunli_char.setTextureRect(IntRect(229, 4102, 74, 128));
+		chunli_char.setOrigin(37, 128);
+		chunli_char.setPosition(pos_x_c, 247);
+		break;
+	case 223:
+		chunli_char.setTextureRect(IntRect(311, 4118, 74, 112));
+		chunli_char.setOrigin(34, 112);
+		chunli_char.setPosition(pos_x_c - 3, 220);
+		break;
+	case 253:
+		chunli_char.setTextureRect(IntRect(393, 4129, 74, 101));
+		chunli_char.setOrigin(37, 101);
+		chunli_char.setPosition(pos_x_c, 207);
+		break;
+	case 289:
+		chunli_char.setTextureRect(IntRect(311, 4118, 74, 112));
+		chunli_char.setOrigin(34, 112);
+		chunli_char.setPosition(pos_x_c - 3, 220);
+		break;
+	case 319:
+		chunli_char.setTextureRect(IntRect(229, 4102, 74, 128));
+		chunli_char.setOrigin(37, 128);
+		chunli_char.setPosition(pos_x_c, 247);
+		break;
+	case 333:
+		chunli_char.setTextureRect(IntRect(172, 4128, 50, 102));
+		chunli_char.setOrigin(25, 102);
+		chunli_char.setPosition(pos_x_c - 1, 247);
+		break;
+	}
+
+}
+
 
 
 //			______________________________________RYU ANIMATION_____________________________________________________________
@@ -2089,6 +2157,64 @@ void ryu_hurt(Sprite& ryu_char, Sprite& chunli_char, float& time_frame_accum_r, 
 
 }
 
+void ryu_die(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_y_r, Sprite& hit, FloatRect& chunli_damage_box, int& x) {
+
+	//x = x + 1;
+	frame_counter_r = frame_counter_r + 1;
+	/*if (x > 10) {
+		x = x - 10;
+		frame_counter_r = frame_counter_r + 1;
+	}*/
+
+	switch (frame_counter_r) {
+	case 1:
+		ryu_char.setTextureRect(IntRect(741, 2338, 65, 89));
+		ryu_char.setOrigin(56.0 / 2, 89);
+		ryu_char.setPosition(pos_x_r + 8, 247);
+		hit.setPosition(chunli_damage_box.left + 30, chunli_damage_box.top);
+		hit.setTextureRect(IntRect(160, 16, 9, 10));
+		break;
+	case 23:
+		ryu_char.setTextureRect(IntRect(207, 2091, 68, 89));
+		ryu_char.setOrigin(45, 89);
+		hit.setPosition(hit.getPosition().x + 20, hit.getPosition().y);
+		hit.setTextureRect(IntRect(178, 15, 13, 11));
+		break;
+	case 45:
+		ryu_char.setTextureRect(IntRect(297, 2091, 72, 88));
+		ryu_char.setOrigin(99.0 / 2, 88);
+		hit.setPosition(hit.getPosition().x + 10, hit.getPosition().y);
+		hit.setTextureRect(IntRect(199, 15, 13, 11));
+		break;
+	case 68:
+		ryu_char.setTextureRect(IntRect(578, 2091, 82, 77));
+		ryu_char.setOrigin(76, 77);
+		ryu_char.setPosition(pos_x_r + 17, 237);
+		hit.setPosition(-300, 0);
+		break;
+	case 91:
+		ryu_char.setTextureRect(IntRect(350, 2233, 124, 48));
+		ryu_char.setOrigin(114, 48);
+		ryu_char.setPosition(pos_x_r + 25, 236);
+		break;
+	case 113:
+		ryu_char.setTextureRect(IntRect(676, 2115, 102, 45));
+		ryu_char.setOrigin(111, 45);
+		ryu_char.setPosition(pos_x_r + 22, 248);
+		break;
+	case 135:
+		ryu_char.setTextureRect(IntRect(984, 2265, 128, 31));
+		ryu_char.setOrigin(124, 31);
+		ryu_char.setPosition(pos_x_r + 25, 252);
+		break;
+	}
+
+	if ((frame_counter_r < 67) && (frame_counter_r > 56)) {
+		pos_x_r = pos_x_r + 1;
+	}
+
+}
+
 void ryu_celeb(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_y_r, int& x) {
 
 	frame_counter_r = frame_counter_r + 1;
@@ -2153,8 +2279,8 @@ int main() {
 	int att_type_c = 0;
 	int att_type_r = 0;
 
-	float health_c = -10;
-	float health_r = 116;
+	float health_c = -116;
+	float health_r = 10;
 
 	float pos_x_c;
 	float pos_y_c;
@@ -2564,9 +2690,9 @@ int main() {
 				time_frame_accum_c = 5;
 				chunli_shadow.setTextureRect(IntRect(14, 135, 74, 12));
 				chunli_shadow.setOrigin(74.0 / 2, 12.0 / 2);
-				pos_x_c = chunli_char.getGlobalBounds().left + chunli_char.getGlobalBounds().width / 2;
+				pos_x_c = chunli_char.getPosition().x;
 				pos_y_c = 247;
-				chunli_char.setOrigin(chunli_char.getGlobalBounds().width / 2, chunli_char.getGlobalBounds().height);
+
 			};
 
 
@@ -2823,6 +2949,9 @@ int main() {
 				if (health_r < 0) {
 					health_r = 0;
 					key_press_state_r = GAMEOVER;
+					x = 0;
+					frame_counter_r = 0;
+					time_frame_accum_r = 7.5;
 				}
 				ryu_damage_box.left = -100;
 				frame_counter_r = 0;
@@ -2843,6 +2972,16 @@ int main() {
 			ryu_char.setOrigin((ryu_char.getGlobalBounds().width) / 2, ryu_char.getGlobalBounds().height);
 			ryu_char.setPosition(ryu_char.getGlobalBounds().left + ((ryu_char.getGlobalBounds().width) / 2), 247);
 		}
+
+		else if ((key_press_state_r == GAMEOVER) && (key_press_state == 0)) {
+			key_press_state = -1;
+			frame_counter_c = 0;
+			time_frame_accum_c = 5;
+			x = 0;
+			chunli_char.setOrigin((chunli_char.getGlobalBounds().width) / 2, chunli_char.getGlobalBounds().height);
+			chunli_char.setPosition(chunli_char.getGlobalBounds().left + ((chunli_char.getGlobalBounds().width) / 2), 247);
+		}
+
 
 		//_________________CHUNLI ANIMATION LOOP ONLY_____________________
 
@@ -2918,6 +3057,9 @@ int main() {
 				break;
 			case 16777216:
 				chunli_die(chunli_char, frame_counter_c, pos_x_c, pos_y_c, hit, ryu_damage_box, ryu_char);
+				break;
+			case (-1):
+				chunli_celeb(chunli_char, frame_counter_c, pos_x_c, pos_y_c, x);
 				break;
 			};
 
@@ -3003,6 +3145,9 @@ int main() {
 				break;
 			case 33073:
 				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box, att_type_r);
+				break;
+			case 16777216:
+				ryu_die(ryu_char, frame_counter_r, pos_x_r, pos_y_r, hit, chunli_damage_box, x);
 				break;
 			case (-1):
 				ryu_celeb(ryu_char, frame_counter_r, pos_x_r, pos_y_r, x);
