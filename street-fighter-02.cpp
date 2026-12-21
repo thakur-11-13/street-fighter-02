@@ -1179,12 +1179,12 @@ void chunli_celeb(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, flo
 	case 1:
 		chunli_char.setTextureRect(IntRect(97, 4133, 68, 97));
 		chunli_char.setOrigin(34, 97);
-		chunli_char.setPosition(pos_x_c, 247);
+		chunli_char.setPosition(pos_x_c - 1, 247);
 		break;
 	case 20:
 		chunli_char.setTextureRect(IntRect(172, 4128, 50, 102));
 		chunli_char.setOrigin(25, 102);
-		chunli_char.setPosition(pos_x_c - 1, 247);
+		chunli_char.setPosition(pos_x_c, 247);
 		break;
 	case 39:
 		chunli_char.setTextureRect(IntRect(229, 4102, 74, 128));
@@ -1233,7 +1233,10 @@ void chunli_celeb(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, flo
 	case 333:
 		chunli_char.setTextureRect(IntRect(172, 4128, 50, 102));
 		chunli_char.setOrigin(25, 102);
-		chunli_char.setPosition(pos_x_c - 1, 247);
+		chunli_char.setPosition(pos_x_c, 247);
+		break;
+	case 450:
+		frame_counter_c = 22;
 		break;
 	}
 
@@ -2225,33 +2228,42 @@ void ryu_celeb(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& po
 		ryu_char.setPosition(pos_x_r, 247);
 		ryu_char.setOrigin(53.0 / 2, 83);
 		break;
-	case 25:
+	case 28:
 		ryu_char.setTextureRect(IntRect(573, 2474, 60, 88));
 		ryu_char.setOrigin(26, 88);
 		break;
-	case 49:
+	case 55:
 		ryu_char.setTextureRect(IntRect(660, 2465, 60, 97));
 		ryu_char.setOrigin(51.0 / 2, 97);
+		ryu_char.setPosition(pos_x_r, 247);
 		break;
-	case 73:
+	case 80:
 		ryu_char.setTextureRect(IntRect(745, 2440, 55, 122));
 		ryu_char.setOrigin(26, 122);
+		ryu_char.setPosition(pos_x_r + 2, 247);
 		break;
-	case 110:
+	case 120:
 		ryu_char.setTextureRect(IntRect(660, 2465, 60, 97));
 		ryu_char.setOrigin(51.0 / 2, 97);
+		ryu_char.setPosition(pos_x_r, 247);
 		break;
-	case 140:
+	case 147:
 		ryu_char.setTextureRect(IntRect(745, 2440, 55, 122));
 		ryu_char.setOrigin(26, 122);
+		ryu_char.setPosition(pos_x_r + 2, 247);
 		break;
-	case 170:
+	case 174:
 		ryu_char.setTextureRect(IntRect(660, 2465, 60, 97));
 		ryu_char.setOrigin(51.0 / 2, 97);
+		ryu_char.setPosition(pos_x_r, 247);
 		break;
 	case 210:
 		ryu_char.setTextureRect(IntRect(745, 2440, 55, 122));
 		ryu_char.setOrigin(26, 122);
+		ryu_char.setPosition(pos_x_r + 2, 247);
+		break;
+	case 390:
+		frame_counter_r = 29;
 		break;
 	}
 
@@ -2279,8 +2291,8 @@ int main() {
 	int att_type_c = 0;
 	int att_type_r = 0;
 
-	float health_c = -116;
-	float health_r = 116;
+	float health_c = -1;
+	float health_r = 1;
 
 	float pos_x_c;
 	float pos_y_c;
