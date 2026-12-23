@@ -1,7 +1,7 @@
 # Street Fighter II Recreation (C++ / SFML)
 
 <p align="center">
-  <b>A 2D fighting game built from scratch in C++ and SFML, with no game engine.</b>
+  <b>A 2D fighting game coded from scratch in C++ with the SFML graphics library. No game engine.</b>
 </p>
 
 <p align="center">
@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <i>Running the project requires a local SFML setup, so the preview video above shows the game in action.</i>
+  <i>Running the project requires a local SFML setup, so the preview video shows the game in action.</i>
 </p>
 
 <p align="center">
@@ -26,29 +26,20 @@
 
 - [Overview](#overview)
 - [Project at a Glance](#project-at-a-glance)
-- [Highlights](#highlights)
-- [Implemented Features](#implemented-features)
-- [Architecture](#architecture)
-  - [Game Loop and Timing](#game-loop-and-timing)
-  - [Input System](#input-system)
-  - [Animation and Character State](#animation-and-character-state)
-  - [Collision and Combat](#collision-and-combat)
-  - [Character Balance](#character-balance)
-- [In Development](#in-development)
+- [Features](#features)
+- [Architecture and Design Decisions](#architecture-and-design-decisions)
 - [Engineering Challenges](#engineering-challenges)
 - [Tech Stack](#tech-stack)
-- [Roadmap](#roadmap)
+- [Future Plans](#future-plans)
 - [Disclaimer](#disclaimer)
 
 ---
 
 ## Overview
 
-This project recreates the 1991 arcade classic *Street Fighter II* **entirely from scratch** in C++ with SFML, without Unity, Unreal, or any other game engine.
+This project recreates the arcade classic *Street Fighter II* **from scratch**. Every gameplay system, including the game loop, input handling, animation, collision, combat, health and audio triggers, is manually coded in C++ on top of SFML, without Unity, Unreal or any other game engine.
 
-The goal is to understand how fighting games work internally. Every core system, including the game loop, input handling, animation, hitbox collision, combat resolution, and AI, is designed and implemented independently rather than taken from an engine. Fighting games are unforgiving: players notice a dropped input or a small timing error immediately. That makes them a demanding test of gameplay architecture, timing, and state management.
-
-The game currently features two playable characters, **Chun-Li** and **Ryu**, who can fight each other using the full set of implemented moves.
+The current build is a complete **player vs player** fight between **Chun-Li** and **Ryu**, from the first hit to the death and victory animations.
 
 ## Project at a Glance
 
@@ -56,139 +47,134 @@ The game currently features two playable characters, **Chun-Li** and **Ryu**, wh
 |---|---|
 | **Language** | C++ |
 | **Library** | SFML (no game engine) |
-| **Codebase** | 31 classes, 2800+ lines of code |
-| **Development history** | 155+ commits over 4+ months |
-| **Playable characters** | 2 (Chun-Li and Ryu) |
-| **Implemented actions** | 16 per character |
-| **IDE** | Visual Studio 2022 |
-
-## Highlights
-
-| | |
-|---|---|
-| **No engine** | Every system is hand-written in C++ on top of SFML's windowing, rendering, and input layer |
-| **Decoupled game loop** | Input is polled on every iteration of an uncapped loop, while animation advances at fixed intervals, so timing is identical on weak and strong PCs |
-| **Input-responsive animation** | The animation timer resets on player input so actions appear on the first frame after the input, with no wait for the next tick |
-| **Anti-spam input rule** | An attack key must be released before the next attack can be triggered, so attacks cannot be spammed by holding or mashing a key |
-| **Hitbox-based combat** | Attack-to-character collision, hit detection between characters, and separate reactions for clean hits and blocked hits |
-| **Balanced characters** | Attacks of equal strength take roughly the same time on both characters, so neither has a speed advantage |
-| **Modular OOP design** | Input, animation, collision, combat, and game state are separate systems built across 31 classes |
-| **Opponent AI (in progress)** | A Hierarchical Finite State Machine combined with Random Decision Trees |
+| **Codebase** | 36 functions, 3200+ lines of code |
+| **Development history** | 172 commits, May to December 2026 |
+| **Game mode** | Player vs Player |
+| **Playable characters** | Chun-Li and Ryu |
+| **Animations** | 23 animations for each character, making it 46 animations |
 
 ---
 
-## Implemented Features
+## Features
 
-Both characters can currently interact with each other, perform attacks, register hits through hitboxes, and trigger the matching hit animations.
+### Movement and Defence
 
-### Movement
-
-| Action | Status |
-|---|---|
-| Walk forward | Implemented |
-| Walk backward | Implemented |
-| Neutral jump | Implemented |
-| Jump forward | Implemented |
-| Jump backward | Implemented |
+- Idle, walk forward and walk backward
+- Neutral jump, forward jump and backward jump
+- Sit (crouch)
+- Standing block and sitting block
 
 ### Attacks
 
-| Type | Light | Medium | Heavy |
-|---|---|---|---|
-| **Punch** | Implemented | Implemented | Implemented |
-| **Kick** | Implemented | Implemented | Implemented |
+| Type | Light | Medium | Heavy | Crouching |
+|---|:---:|:---:|:---:|:---:|
+| **Punch** | ✅ | ✅ | ✅ | ✅ |
+| **Kick** | ✅ | ✅ | ✅ | ✅ |
 
-### Defensive and Crouching Actions
+### Combat and Damage
 
-| Action | Status |
-|---|---|
-| Standing block | Implemented |
-| Crouch | Implemented |
-| Crouching block | Implemented |
-| Crouching punch | Implemented |
-| Crouching kick | Implemented |
+- Hitbox-based hit detection between characters
+- Separate hurt animations for being hit while standing, sitting, standing and blocking, and sitting and blocking
+- A different damage value for each of those four situations, with reduced damage when blocking
+- A sitting character takes no damage from a standing opponent’s attacks
+- Health bars for both players in the top corners
+- Death (fall) animation for the loser and celebration animation for the winner
 
-### Combat Systems
+### Audio
 
-- Character hitbox registration
-- Attack-to-character collision detection
-- Hit detection between characters
-- Hit animation triggering, with a separate animation for blocked hits
-- Character-to-character interaction
-- Attack state handling
-- Animation state management
+- Background music that plays throughout the fight
+- Different impact sounds for light and heavy hits
+- A separate death sound for each character
+- On a death, the background music stops and the game over sound plays
+
+### Stage
+
+- Animated background characters, including a cheering crowd and a shopkeeper selling chicken
 
 ---
 
-## Architecture
+## Architecture and Design Decisions
 
-### Game Loop and Timing
+The code is modular: **every animation is its own function**, and the character’s current state decides which one runs.
 
-The loop is built around one rule: **responsiveness and consistency are separate problems, so they run on separate clocks.**
+```
+Keyboard input ─► bit manipulation ─► character state ─► switch ─► animation function
+```
 
-- **Uncapped main loop.** The loop runs as fast as the machine allows, and input is polled on **every iteration**. Because polling is never tied to the animation rate, a player's input is not missed because it landed between two ticks.
-- **Fixed-interval animation.** Animation advances at fixed time intervals that do not depend on hardware: **5 ms per update for Chun-Li and 7.5 ms per update for Ryu**. A fast PC and a slow PC produce the same animation speed and the same attack timing.
-- **Input-triggered animation reset.** Between inputs, animation advances at its fixed pace. When a new input is detected, the animation clock is reset, so the character's response starts on the first frame after the input instead of waiting for the next scheduled tick. This hides the fixed update cadence from the player and keeps controls feeling immediate.
+### Character Animations
 
-This design makes the game both **consistent** (the same on every machine) and **responsive** (no input is lost or delayed), the two properties a fighting game depends on most.
+There are 23 animations for each character, making it 46 animations:
 
-### Input System
+| Group | Animations | Per character |
+|---|---|:---:|
+| Movement | Idle, walk forward, walk backward, neutral jump, forward jump, backward jump, sit | 7 |
+| Defence | Standing block, sitting block | 2 |
+| Attacks | Light, medium and heavy punch; light, medium and heavy kick; sitting punch, sitting kick | 8 |
+| Damage | Hit while standing, sitting, standing and blocking, sitting and blocking | 4 |
+| Result | Death, win celebration | 2 |
 
-- Input is read every loop iteration and is decoupled from the animation tick.
-- **Attack spam is prevented at the input level.** After an attack key is pressed, it must be released before another attack can be triggered. Holding a key or mashing it cannot chain attacks faster than intended.
+### State Representation
 
-### Animation and Character State
+States such as `IDLE` and `LIGHT_ATTACK` are defined as **enums**. Each character has an integer state variable (`key_press_state` and `key_press_state_r`), and player input sets and clears bits in it using those enum values. The result identifies the character’s current state.
 
-- Each character is driven by an **animation state machine**. Idle, walking, jumping, crouching, blocking, attacking, and being hit are distinct states.
-- Explicit state handling keeps animation, input, and combat logic in agreement and controls which animation plays at any moment.
-- Each character has its own animation timing, which is tuned so that gameplay stays fair (see [Character Balance](#character-balance)).
+### State Dispatch with `switch`
 
-### Collision and Combat
+State dispatch uses `switch` rather than `if-else` chains. The states are discrete enum values, which is exactly what `switch` is suited to, and it keeps the many animation functions easy to manage. The performance difference is negligible at this scale, but `switch` can give the compiler a better chance to optimise dispatch (for example with a jump table) as a project grows.
 
-- Characters and attacks use **hitboxes** for collision detection.
-- **Attack-to-character collision** checks whether an attack's hitbox overlaps the opposing character.
-- On a successful hit, the defender is moved into a **hit state**, which triggers the matching hit animation.
-- **Blocked hits are handled separately.** A blocked attack plays its own hit animation, distinct from the one for a clean hit, because blocked attacks are designed to cause less damage.
-- Standing and crouching blocks are separate defensive states.
+### Game Loop and Animation Timing
+
+Reading input and advancing animation run at different rates:
+
+- **Input** is checked on every iteration of `while (gamewindow.isOpen())`.
+- **Animation** advances only when a character’s timer crosses its threshold (5 ms for Chun-Li, 7.5 ms for Ryu), which limits animation work.
+
+```cpp
+while (time_chunli > 5) {
+    time_chunli -= 5;
+    // advance Chun-Li's animation
+}
+```
+
+The characters have different frame counts per animation, so separate timings let them cover the same distance while still looking natural.
+
+**Instant response:** when an input or a hit changes a character’s state, that character’s timer is also primed to the threshold. The new animation starts immediately and then continues at its normal pace.
+
+### Input Rules and Priority
+
+| Input | Behaviour |
+|---|---|
+| Walk forward / backward, sit, block | Can be held |
+| Jumps and attacks | Must be released and pressed again for each use |
+
+- Input that would start a new animation is not registered while one is already playing.
+- A held jump or attack key counts once. Other keys keep working, and attacks can still be spammed by pressing repeatedly.
+- **Inputs have a hierarchy.** Sit must be released before the character can walk.
+- **No attacking while blocking.** The player must release block, attack, then block again, so block cannot be misused.
+
+### Simultaneous Attacks
+
+When both characters attack, the one that reaches its **damage frame** first registers the hit. The opponent’s attack animation is cancelled at once and their hurt animation plays.
+
+### Rendering Pipeline
+
+Sprite textures are kept at a small pixel size to **save video memory**, then scaled up once as a single image:
+
+1. Sprites are drawn at their original size onto a **704×269** `RenderTexture`.
+2. A **400×225** region of it is used as the display sprite.
+3. That region is scaled to **1920×1080**, a uniform 4.8× scale with no stretching.
 
 ### Character Balance
 
-Chun-Li and Ryu animate at different update intervals (5 ms and 7.5 ms), but attack timing is tuned so that **attacks of the same strength take roughly the same time on both characters**. A heavy punch from one character is not faster than a heavy punch from the other, so neither character has a built-in speed advantage. This was verified through hands-on testing, and the timings are tuned by feel rather than formally measured.
-
----
-
-## In Development
-
-The following systems are **currently being built**:
-
-### Health and Damage System
-
-A health and damage system **is being implemented** to connect successful hits to actual character damage and to drive match progression. Clean hits will deal full damage, while blocked hits, which already have their own animation, will deal reduced damage.
-
-### Controller Support
-
-Gamepad controller support **is coming soon**.
-
-### Opponent AI
-
-The opponent AI **is being developed** to make context-dependent combat decisions rather than replaying a fixed sequence of actions. It combines two techniques:
-
-- **Hierarchical Finite State Machine (HFSM)** provides the high-level behavioural structure. Broad modes contain their own sub-states, which keeps behaviour organised and easy to extend as the opponent grows more complex.
-- **Random Decision Trees** are being used inside those states to drive moment-to-moment combat decisions and action selection. Weighted randomness is intended to keep the opponent from becoming predictable while it still responds sensibly to the situation.
-
-The aim is an opponent that reads the situation and varies its choices, built from structures that stay readable and tunable.
+Attacks of the same strength take roughly the same time on both characters, so neither has a built-in speed advantage. This was tuned and verified through hands-on testing.
 
 ---
 
 ## Engineering Challenges
 
-Problems this project has required me to work through:
-
-- **Hardware-independent timing without losing responsiveness.** A plain fixed timestep delays input, and a plain variable timestep makes gameplay differ between machines. The decoupled loop with an input-triggered animation reset came out of this tension.
-- **Cross-system interactions.** Input, movement, animation, collision, and state transitions all depend on each other. Many bugs appeared only when two systems interacted, so debugging meant tracing a problem across systems rather than inside one.
-- **State correctness.** Fighting games have many overlapping states, such as attacking, crouching, blocking, and being hit. Defining and enforcing valid transitions is necessary to avoid contradictory character states.
-- **Fair timing between characters.** Two characters with different animation intervals had to be tuned so equal-strength attacks take roughly the same time.
-- **Maintainable architecture.** Keeping 31 classes modular so that new features (health, controller input, AI) can be added without destabilising what already works.
+- **Responsiveness versus consistent timing.** Reading input constantly while animating at fixed intervals, without a delay between pressing a key and seeing the action.
+- **Overlapping states.** Deciding which inputs take priority across sitting, blocking, jumping, attacking and being hit.
+- **Attack trades.** Resolving two simultaneous attacks by damage frame and interrupting the slower one cleanly.
+- **Fairness between characters.** Matching movement distance and attack duration despite different frame counts.
 
 ---
 
@@ -201,30 +187,41 @@ Problems this project has required me to work through:
 | IDE | Visual Studio 2022 |
 | Version control | Git / GitHub |
 
-**Concepts applied:** object-oriented design, modular architecture, game loop design, fixed-interval animation timing, animation state machines, hitbox collision detection, finite state machines, hierarchical state machines, decision trees for game AI, and memory- and performance-conscious programming.
+**Concepts applied:** object-oriented and modular design, game loop design, bit manipulation, enum-based state machines, fixed-interval animation timing, hitbox collision detection and render-to-texture scaling.
 
 ---
 
-## Roadmap
+## Future Plans
 
-- [x] Character movement (walk, jump variants)
-- [x] Punch and kick attacks (light / medium / heavy)
-- [x] Crouching and blocking
-- [x] Hitbox registration and attack collision
-- [x] Hit reactions, including blocked-hit animations
-- [x] Animation state management
-- [ ] Health and damage system *(in progress)*
-- [ ] Opponent AI with HFSM and Random Decision Trees *(in progress)*
-- [ ] Gamepad controller support *(coming soon)*
+### Opponent AI (design complete, code in progress)
+
+The AI will add a **player vs computer** mode. It is built on a **Hierarchical Finite State Machine (HFSM) driven by randomised decision trees**:
+
+- The **HFSM** organises behaviour into broad modes, each with its own sub-states.
+- **Randomised decision trees** choose the actions within those states, so the opponent is less predictable.
+
+### Controller and Keypad Support
+
+Controller and keypad support will arrive along with the completed AI.
+
+### Roadmap
+
+- [x] Movement, jumps, sit and block
+- [x] Punches and kicks, standing and sitting
+- [x] Hit detection, damage and health bars
+- [x] Sound effects, music and win/death animations
+- [x] Player vs Player
+- [ ] Opponent AI (player vs computer)
+- [ ] Controller and keypad support
 
 ---
 
 ## Disclaimer
 
-This project is a non-commercial educational recreation developed solely for learning, research, and portfolio purposes.
+This project is a non-commercial educational recreation developed solely for learning, research and portfolio purposes.
 
-It is not affiliated with, endorsed by, or associated with Capcom in any way. All rights to the Street Fighter franchise, characters, artwork, music, and original game assets belong to Capcom.
+It is not affiliated with, endorsed by or associated with Capcom in any way. All rights to the Street Fighter franchise, characters, artwork, music and original game assets belong to Capcom. I do not own any of these rights.
 
-Sprite assets and reference materials were obtained from publicly available online sources and are used exclusively for educational and demonstration purposes. No ownership of these assets is claimed.
+Sprites, sounds and reference materials were obtained from publicly available online sources and are used only for educational and demonstration purposes.
 
-This repository is not intended for commercial distribution, sale, monetization, or any form of commercial use.
+This repository is not intended for sale, monetisation or any other commercial use.
