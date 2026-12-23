@@ -1114,7 +1114,7 @@ void chunli_hurt(Sprite& chunli_char, int& frame_counter_c, float& time_frame_ac
 
 }
 
-void chunli_die(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, float& pos_y_c, Sprite& hit, FloatRect& ryu_damage_box, Sprite& ryu_char) {
+void chunli_die(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, float& pos_y_c, Sprite& hit, FloatRect& ryu_damage_box, Sprite& ryu_char, Sound& GameOver_sound, Sound& Bg_sound) {
 
 	frame_counter_c = frame_counter_c + 1;
 
@@ -1162,6 +1162,9 @@ void chunli_die(Sprite& chunli_char, int& frame_counter_c, float& pos_x_c, float
 		chunli_char.setTextureRect(IntRect(647, 4842, 139, 38));
 		chunli_char.setOrigin(111, 25);
 		chunli_char.setPosition(pos_x_c - 27, pos_y_c);
+		GameOver_sound.stop();
+		GameOver_sound.play();
+		Bg_sound.stop();
 		break;
 	}
 
@@ -2160,7 +2163,7 @@ void ryu_hurt(Sprite& ryu_char, Sprite& chunli_char, float& time_frame_accum_r, 
 
 }
 
-void ryu_die(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_y_r, Sprite& hit, FloatRect& chunli_damage_box, int& x) {
+void ryu_die(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_y_r, Sprite& hit, FloatRect& chunli_damage_box, int& x, Sound& GameOver_sound, Sound& Bg_sound) {
 
 	/*x = x + 1;*/
 	frame_counter_r = frame_counter_r + 1;
@@ -2210,6 +2213,9 @@ void ryu_die(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_
 		ryu_char.setTextureRect(IntRect(984, 2265, 128, 31));
 		ryu_char.setOrigin(124, 31);
 		ryu_char.setPosition(pos_x_r + 42, 252);
+		GameOver_sound.stop();
+		GameOver_sound.play();
+		Bg_sound.stop();
 		break;
 	}
 
@@ -2292,15 +2298,48 @@ int main() {
 	int att_type_c = 0;
 	int att_type_r = 0;
 
-	float health_c = -1;
-	float health_r = 1;
+	float health_c = -116;
+	float health_r = 116;
 
 	float pos_x_c;
 	float pos_y_c;
 	float pos_x_r;
 	float pos_y_r;
 
-	int random_bool_store = 0;				// 0,1 for chunli_jumping 2,3 for ryu jumping 
+	int random_bool_store = 0;				// 0,1 for chunli_jumping 2,3 for ryu jumping
+
+	SoundBuffer light_hit_sound_buffer;
+	SoundBuffer heavy_hit_sound_buffer;
+	SoundBuffer chunliKO_sound_buffer;
+	SoundBuffer RyuKO_sound_buffer;
+	SoundBuffer GameOver_sound_buffer;
+	SoundBuffer Bg_sound_buffer;
+	light_hit_sound_buffer.loadFromFile("ChunLi Sprites/light_attack.wav");
+	heavy_hit_sound_buffer.loadFromFile("ChunLi Sprites/heavy_attack.wav");
+	chunliKO_sound_buffer.loadFromFile("ChunLi Sprites/chunli_KO.wav");
+	RyuKO_sound_buffer.loadFromFile("Ryu Sprites/Ryu_KO.wav");
+	GameOver_sound_buffer.loadFromFile("ChunLi Sprites/GO.wav");
+	Bg_sound_buffer.loadFromFile("ChunLi Sprites/bg.wav");
+
+	Sound light_hit_sound;
+	Sound heavy_hit_sound;
+	Sound chunliKO_sound;
+	Sound RyuKO_sound;
+	Sound GameOver_sound;
+	Sound Bg_sound;
+	light_hit_sound.setBuffer(light_hit_sound_buffer);
+	heavy_hit_sound.setBuffer(heavy_hit_sound_buffer);
+	chunliKO_sound.setBuffer(chunliKO_sound_buffer);
+	RyuKO_sound.setBuffer(RyuKO_sound_buffer);
+	GameOver_sound.setBuffer(GameOver_sound_buffer);
+	Bg_sound.setBuffer(Bg_sound_buffer);
+
+	light_hit_sound.setVolume(70.0);
+	heavy_hit_sound.setVolume(90.0);
+	chunliKO_sound.setVolume(60.0);
+	RyuKO_sound.setVolume(90.0);
+	GameOver_sound.setVolume(150.0);
+	Bg_sound.setVolume(100.0);
 
 	VideoMode vm(1920, 1080);
 	RenderWindow window1(vm, "New Game", Style::Fullscreen);
@@ -2428,6 +2467,10 @@ int main() {
 	random_bool_store = random_bool_store | (1 << 5);	//for light punch ryu
 
 	Clock clock1;
+
+	Bg_sound.stop();
+	Bg_sound.play();
+	Bg_sound.setLoop(true);
 
 	while (window1.isOpen()) {
 
@@ -2670,32 +2713,49 @@ int main() {
 				switch (att_type_r) {
 				case lp:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 3) : (health_c + 1);
+					light_hit_sound.stop();
+					light_hit_sound.play();
 					break;
 				case mp:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 5) : (health_c + 2);
+					light_hit_sound.stop();
+					light_hit_sound.play();
 					break;
 				case hp:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 6) : (health_c + 3);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case lk:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 5) : (health_c + 2);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case mk:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 6) : (health_c + 3);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case hk:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 7) : (health_c + 4);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case sp:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 2) : (health_c + 1);
+					light_hit_sound.play();
 					break;
 				case sk:
 					health_c = ((key_press_state & UP) != UP) ? (health_c + 3) : (health_c + 2);
+					light_hit_sound.stop();
+					light_hit_sound.play();
 					break;
 				}
 				if (health_c > 0) {
 					health_c = 0;
 					key_press_state = GAMEOVER;
+					chunliKO_sound.stop();
+					chunliKO_sound.play();
 					x = 0;
 				}
 				chunli_damage_box.left = -100;
@@ -2936,33 +2996,50 @@ int main() {
 				switch (att_type_c) {
 				case lp:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 3) : (health_r - 1);
+					light_hit_sound.stop();
+					light_hit_sound.play();
 					break;
 				case mp:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 5) : (health_r - 2);
+					light_hit_sound.stop();
+					light_hit_sound.play();
 					break;
 				case hp:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 6) : (health_r - 3);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case lk:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 5) : (health_r - 2);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case mk:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 6) : (health_r - 3);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case hk:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 7) : (health_r - 4);
+					heavy_hit_sound.stop();
+					heavy_hit_sound.play();
 					break;
 				case sp:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 2) : (health_r - 1);
+					light_hit_sound.play();
 					break;
 				case sk:
 					health_r = ((key_press_state_r & _Q_) != _Q_) ? (health_r - 3) : (health_r - 2);
+					light_hit_sound.stop();
+					light_hit_sound.play();
 					break;
 				}
 				if (health_r < 0) {
 					health_r = 0;
 					key_press_state_r = GAMEOVER;
 					x = 0;
+					RyuKO_sound.stop();
+					RyuKO_sound.play();
 					frame_counter_r = 0;
 					time_frame_accum_r = 7.5;
 				}
@@ -3069,7 +3146,7 @@ int main() {
 				chunli_hurt(chunli_char, frame_counter_c, time_frame_accum_c, chunli_shadow, pos_x_c, pos_y_c, key_press_state, hit, ryu_damage_box, ryu_shadow, att_type_c);
 				break;
 			case 16777216:
-				chunli_die(chunli_char, frame_counter_c, pos_x_c, pos_y_c, hit, ryu_damage_box, ryu_char);
+				chunli_die(chunli_char, frame_counter_c, pos_x_c, pos_y_c, hit, ryu_damage_box, ryu_char, GameOver_sound, Bg_sound);
 				break;
 			case (-1):
 				chunli_celeb(chunli_char, frame_counter_c, pos_x_c, pos_y_c, x);
@@ -3160,7 +3237,7 @@ int main() {
 				ryu_hurt(ryu_char, chunli_char, time_frame_accum_r, frame_counter_r, ryu_shadow, key_press_state_r, pos_x_r, pos_y_r, x, hit, chunli_damage_box, att_type_r);
 				break;
 			case 16777216:
-				ryu_die(ryu_char, frame_counter_r, pos_x_r, pos_y_r, hit, chunli_damage_box, x);
+				ryu_die(ryu_char, frame_counter_r, pos_x_r, pos_y_r, hit, chunli_damage_box, x, GameOver_sound, Bg_sound);
 				break;
 			case (-1):
 				ryu_celeb(ryu_char, frame_counter_r, pos_x_r, pos_y_r, x);
