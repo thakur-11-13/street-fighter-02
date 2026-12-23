@@ -115,11 +115,11 @@ There are 23 animations for each character, making it 46 animations:
 
 ### State Representation
 
-States (`IDLE`,`LIGHT_ATTACK`,etc.) are defined as **enums**. Each character has an integer state variable (`key_press_state` and `key_press_state_r`), and player input sets and clears bits in it using those enum values. The result identifies the character’s current state.
+States (`IDLE`,`LIGHT_ATTACK`, etc.) are defined as **enums**. Each character has an integer state variable (`key_press_state` and `key_press_state_r`), and player input sets and clears bits in it using those enum values. The result identifies the character’s current state.
 
 ### State Dispatch with `switch`
 
-State dispatch uses `switch` rather than `if-else` chains. The states are discrete enum values, which is exactly what `switch` is suited to, and it keeps the many animation functions easy to manage. The performance difference is negligible at this scale, but `switch` can give the compiler a better chance to optimise dispatch (for example with a jump table) as a project grows.
+State dispatch uses `switch` rather than `if-else` chains. The states are discrete enum values, which is exactly what `switch` is suited to, and it keeps the many animation functions easy to manage. The performance difference is negligible at this scale, but `switch` gives the compiler a better chance to optimise dispatch (for example with a jump table) as a project grows.
 
 ### Game Loop and Animation Timing
 
