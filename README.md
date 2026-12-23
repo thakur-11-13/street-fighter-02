@@ -125,12 +125,12 @@ State dispatch uses `switch` rather than `if-else` chains. The states are discre
 
 Reading input and advancing animation run at different rates:
 
-- **Input** is checked on every iteration of `while (gamewindow.isOpen())`.
+- **Input** is checked on every iteration of `while (window1.isOpen())`.
 - **Animation** advances only when a character’s timer crosses its threshold (5 ms for Chun-Li, 7.5 ms for Ryu), which limits animation work.
 
 ```cpp
-while (time_chunli > 5) {
-    time_chunli -= 5;
+while (time_frame_accum_c > 5) {
+    time_frame_accum_c -= 5;
     // advance Chun-Li's animation
 }
 ```
