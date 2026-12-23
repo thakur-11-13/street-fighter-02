@@ -2162,7 +2162,7 @@ void ryu_hurt(Sprite& ryu_char, Sprite& chunli_char, float& time_frame_accum_r, 
 
 void ryu_die(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_y_r, Sprite& hit, FloatRect& chunli_damage_box, int& x) {
 
-	//x = x + 1;
+	/*x = x + 1;*/
 	frame_counter_r = frame_counter_r + 1;
 	/*if (x > 10) {
 		x = x - 10;
@@ -2188,31 +2188,32 @@ void ryu_die(Sprite& ryu_char, int& frame_counter_r, float& pos_x_r, float& pos_
 		ryu_char.setOrigin(99.0 / 2, 88);
 		hit.setPosition(hit.getPosition().x + 10, hit.getPosition().y);
 		hit.setTextureRect(IntRect(199, 15, 13, 11));
+		ryu_char.setPosition(pos_x_r + 20, 247);
 		break;
 	case 68:
 		ryu_char.setTextureRect(IntRect(578, 2091, 82, 77));
 		ryu_char.setOrigin(76, 77);
-		ryu_char.setPosition(pos_x_r + 17, 237);
+		ryu_char.setPosition(pos_x_r + 38, 237);
 		hit.setPosition(-300, 0);
 		break;
 	case 91:
 		ryu_char.setTextureRect(IntRect(350, 2233, 124, 48));
 		ryu_char.setOrigin(114, 48);
-		ryu_char.setPosition(pos_x_r + 25, 236);
+		ryu_char.setPosition(pos_x_r + 37, 236);
 		break;
 	case 113:
 		ryu_char.setTextureRect(IntRect(676, 2115, 102, 45));
 		ryu_char.setOrigin(111, 45);
-		ryu_char.setPosition(pos_x_r + 22, 248);
+		ryu_char.setPosition(pos_x_r + 42, 248);
 		break;
 	case 135:
 		ryu_char.setTextureRect(IntRect(984, 2265, 128, 31));
 		ryu_char.setOrigin(124, 31);
-		ryu_char.setPosition(pos_x_r + 25, 252);
+		ryu_char.setPosition(pos_x_r + 42, 252);
 		break;
 	}
 
-	if ((frame_counter_r < 67) && (frame_counter_r > 56)) {
+	if ((frame_counter_r < 136) && (frame_counter_r > 113)) {
 		pos_x_r = pos_x_r + 1;
 	}
 
