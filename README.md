@@ -115,7 +115,7 @@ There are 23 animations for each character, making it 46 animations:
 
 ### State Representation
 
-States such as `IDLE` and `LIGHT_ATTACK` are defined as **enums**. Each character has an integer state variable (`key_press_state` and `key_press_state_r`), and player input sets and clears bits in it using those enum values. The result identifies the character’s current state.
+States (`IDLE`,`LIGHT_ATTACK`,etc.) are defined as **enums**. Each character has an integer state variable (`key_press_state` and `key_press_state_r`), and player input sets and clears bits in it using those enum values. The result identifies the character’s current state.
 
 ### State Dispatch with `switch`
 
