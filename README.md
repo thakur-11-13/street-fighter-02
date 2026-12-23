@@ -89,7 +89,7 @@ The current build is a complete **player vs player** fight between **Chun-Li** a
 
 ### Stage
 
-- Animated background characters, including a cheering crowd and a shopkeeper selling chicken
+- Animated background characters, including a cheering crowd, shopkeepers selling chicken and a chicken in cage.
 
 ---
 
