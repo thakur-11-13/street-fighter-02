@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://drive.google.com/file/d/1vPtcj7CI7zcAfuPUd1NIYvbD8SOHr29r/view?usp=sharing">
+  <a href="https://www.youtube.com/watch?v=hR7F9PjWd7g">
     <img src="https://img.shields.io/badge/%E2%96%B6%20%20WATCH%20THE%20GAMEPLAY%20PREVIEW-E50914?style=for-the-badge&logo=googledrive&logoColor=white" alt="Watch the gameplay preview" height="48">
   </a>
 </p>
